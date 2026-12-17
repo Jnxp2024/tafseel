@@ -10,16 +10,20 @@ if (root) {
 
 async function start() {
   const stage = root.querySelector('.stage');
-  let THREE, RoomEnvironment, RoundedBoxGeometry, renderer;
+  let THREE, RoomEnvironment, RoundedBoxGeometry, mergeGeometries, renderer;
   try {
     THREE = await import('./vendor/three.module.min.js');
     ({ RoomEnvironment } = await import('./vendor/RoomEnvironment.js'));
     ({ RoundedBoxGeometry } = await import('./vendor/RoundedBoxGeometry.js'));
+    ({ mergeGeometries } = await import('./vendor/BufferGeometryUtils.js'));
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   } catch (e) { return; }
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  let pr = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2);
+  renderer.setPixelRatio(pr);
+  renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -36,7 +40,7 @@ async function start() {
   const sun = new THREE.DirectionalLight(0xffe9cc, 2.6);
   sun.position.set(10, 20, 12);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -19, right: 19, top: 20, bottom: -16, near: 1, far: 80 });
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.035; sun.shadow.radius = 5;
   scene.add(sun);
@@ -172,9 +176,9 @@ async function start() {
       return me;
     };
     f.box = (w, h, d, tok, x, y, z, o) => add(new THREE.BoxGeometry(w, h, d), tok, x, y + h / 2, z, o);
-    f.rbox = (w, h, d, tok, x, y, z, r = 0.07) => add(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01)), tok, x, y + h / 2, z);
-    f.cyl = (r, h, tok, x, y, z, o) => add(new THREE.CylinderGeometry(r, r, h, 32), tok, x, y + h / 2, z, o);
-    f.sph = (r, tok, x, y, z) => add(new THREE.IcosahedronGeometry(r, tok.k === 'leaf' ? 1 : 3), tok, x, y, z);
+    f.rbox = (w, h, d, tok, x, y, z, r = 0.07) => add(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.01, h / 2.01, d / 2.01)), tok, x, y + h / 2, z);
+    f.cyl = (r, h, tok, x, y, z, o) => add(new THREE.CylinderGeometry(r, r, h, 20), tok, x, y + h / 2, z, o);
+    f.sph = (r, tok, x, y, z) => add(new THREE.IcosahedronGeometry(r, tok.k === 'leaf' ? 1 : 2), tok, x, y, z);
     f.part = (x, z, rot, fn) => {
       const sg = new THREE.Group();
       sg.position.set(x, 0, z); sg.rotation.y = rot;
@@ -338,7 +342,7 @@ async function start() {
   f0.box(0.06, 0.96, 1.08, C.stone, 0.33, 0, -2.5); f0.box(0.06, 0.96, 1.08, C.stone, 2.57, 0, -2.5);
   f0.box(1.7, 0.04, 0.05, C.glow, 1.45, 1.85, -2.5); f0.cyl(0.006, WH - 1.85, C.dark, 0.75, 1.85, -2.5); f0.cyl(0.006, WH - 1.85, C.dark, 2.15, 1.85, -2.5);
   f0.box(0.6, 0.02, 0.42, C.screen, 2.5, 0.955, -5.0); f0.cyl(0.12, 0.16, C.steel, 1.4, 0.955, -5.0);
-  f0.lamp(-1.6, 2.1, 0.5); f0.lamp(1.2, 2.1, -2.6, 10);
+  f0.lamp(0, 2.3, -0.5, 20); 
 
   // ---------- first floor ----------
   const f1 = makeFloor(1);
@@ -385,7 +389,7 @@ async function start() {
   f1.box(1.8, 0.02, 1.4, C.rug, 2.1, 0.04, 3.95);
   f1.rbox(0.85, 0.3, 0.55, C.walnut, 2.1, 0.06, 3.85, 0.04);
   plant(f1, 0.75, 5.0, 0.8);
-  f1.lamp(-1.1, 2.1, -3.2); f1.lamp(-1.6, 2.1, 3.2, 10);
+  f1.lamp(-1.1, 2.1, -3.2); 
 
   // ---------- roof floor ----------
   const f2 = makeFloor(2);
@@ -421,7 +425,7 @@ async function start() {
   f2.rbox(1.15, 0.3, 0.75, C.walnut, -1.6, 0.07, 2.8, 0.04); f2.cyl(0.14, 0.14, C.glow, -1.6, 0.37, 2.8);
   f2.box(1.7, 0.9, 0.62, C.dark, 2.3, 0.07, 5.0); f2.box(1.76, 0.05, 0.68, C.stone, 2.3, 0.97, 5.0); f2.box(0.7, 0.03, 0.45, C.steel, 2.6, 1.02, 5.0);
   plant(f2, 0.9, 5.0); plant(f2, -3.5, 0.4, 0.9); plant(f2, 3.4, 0.3, 0.9); plant(f2, 3.5, 4.2, 0.7);
-  f2.lamp(0, 2.2, -3.0); f2.lamp(-1.6, 2.0, 2.8, 8);
+  f2.lamp(0, 2.2, -3.0); 
 
   // ---------- garden, parking and boundary (shown with all floors and with the ground floor) ----------
   const site = makeFloor(0);
@@ -470,7 +474,6 @@ async function start() {
     plant(f, -0.45, 6.5, 1.1); plant(f, 1.95, 6.5, 1.1); plant(f, -4.9, -7.0, 1.2); plant(f, 4.9, -7.0, 1.2);
     for (const z of [6.6, 8.2, 9.6]) { f.cyl(0.04, 0.45, C.dark, 1.75, G, z); f.sph(0.08, C.glow, 1.75, G + 0.5, z); }
     for (const x of [-5, -1.6, 1.8]) { f.cyl(0.04, 0.45, C.dark, x, G, -8.25); f.sph(0.08, C.glow, x, G + 0.5, -8.25); }
-    f.lamp(-1.6, 1.2, -10, 8); f.lamp(7.9, 2.2, 4.1, 8);
   }
   site.y = SITE_Y; site.g.position.y = SITE_Y; scene.add(site.g);
 
@@ -479,6 +482,29 @@ async function start() {
   floors.forEach((f, i) => { f.y = i * STEP; f.g.position.y = f.y; scene.add(f.g); });
 
   const units = [f0, f1, f2, site];
+  function bake(f) {
+    f.g.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(f.g.matrixWorld).invert(), buckets = new Map(), dead = [];
+    const slotGroups = new Set(f.slots.map((sl) => sl.group));
+    f.g.traverse((o) => {
+      if (!o.isMesh) return;
+      for (let q = o.parent; q && q !== f.g; q = q.parent) if (slotGroups.has(q)) return;
+      const key = o.material.uuid + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0);
+      const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+      geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+      for (const n of Object.keys(geo.attributes)) if (n !== 'position' && n !== 'normal' && n !== 'uv') geo.deleteAttribute(n);
+      if (!buckets.has(key)) buckets.set(key, { mat: o.material, cast: o.castShadow, recv: o.receiveShadow, geos: [] });
+      buckets.get(key).geos.push(geo); dead.push(o);
+    });
+    for (const o of dead) o.parent.remove(o);
+    for (const k in f.sides) f.sides[k].meshes = [];
+    for (const b of buckets.values()) {
+      const m = new THREE.Mesh(mergeGeometries(b.geos, false), b.mat);
+      m.castShadow = b.cast; m.receiveShadow = b.recv; f.g.add(m);
+      if (b.mat.userData.side) f.sides[b.mat.userData.side].meshes.push(m);
+    }
+  }
+  units.forEach(bake);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.ShadowMaterial({ opacity: 0.16 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.45; ground.receiveShadow = true;
   scene.add(ground);
@@ -509,7 +535,7 @@ async function start() {
     const load = (u) => new Promise((res) => L.load(u, (g) => res(g.scene), undefined, () => res(null)));
     const [chairM, vaseM, plantM] = await Promise.all(['SheenChair', 'GlassVaseFlowers', 'Plant'].map((n) => load('./models/' + n + '.glb')));
     const sofaM = null;
-    const inst = (model, f, tok) => {
+    const inst = (model, f, tok, cast = true) => {
       const c = model.clone(true);
       c.traverse((o) => {
         if (!o.isMesh) return;
@@ -526,7 +552,7 @@ async function start() {
           f.mcache[key] = m; f.mats.push(m);
         }
         o.material = f.mcache[key];
-        o.castShadow = o.material.userData.o >= 1; o.receiveShadow = true;
+        o.castShadow = cast && o.material.userData.o >= 1; o.receiveShadow = cast;
       });
       return c;
     };
@@ -540,10 +566,10 @@ async function start() {
       } else if (sl.type === 'chair' && chairM) {
         const c = inst(chairM, f, sl.tok); c.scale.set(0.58, 1.2, 0.78); put.push(c);
       } else if (sl.type === 'vase' && vaseM) {
-        const c = inst(vaseM, f, null); c.scale.setScalar(sl.s); c.position.set(-0.05 * sl.s, sl.y, 0); put.push(c);
+        const c = inst(vaseM, f, null, false); c.scale.setScalar(sl.s); c.position.set(-0.05 * sl.s, sl.y, 0); put.push(c);
       }
       else if (sl.type === 'plant' && plantM) {
-        const c = inst(plantM, f, null), k = sl.s * 2.1; c.scale.setScalar(k); c.position.set(0.046 * k, 0, 0.09 * k); put.push(c);
+        const c = inst(plantM, f, null, false), k = sl.s * 2.1; c.scale.setScalar(k); c.position.set(0.046 * k, 0, 0.09 * k); put.push(c);
       }
       if (!put.length) continue;
       while (g.children.length) g.remove(g.children[0]);
@@ -603,6 +629,7 @@ async function start() {
   });
   el.addEventListener('pointercancel', () => { dragging = false; });
 
+  let fc = 0, acc = 0;
   function frame(t) {
     if (!running) return;
     const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
@@ -633,7 +660,14 @@ async function start() {
     camera.position.set(cx * Math.cos(cam.el) * cam.r, cam.ty + Math.sin(cam.el) * cam.r, cz * Math.cos(cam.el) * cam.r);
     camera.lookAt(0, cam.ty, 0);
     sun.position.set(Math.sin(az + 0.7) * 15, 20, Math.cos(az + 0.7) * 15);
+    if (fc % 3 === 0) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
+    if (fc === 2) root.classList.add('ready');
+    fc++; acc += dt;
+    if (fc % 45 === 0) {
+      if (acc / 45 > 0.03 && pr > 1) { pr = Math.max(1, pr - 0.25); renderer.setPixelRatio(pr); size(); }
+      acc = 0;
+    }
     requestAnimationFrame(frame);
   }
   new IntersectionObserver((e) => {
