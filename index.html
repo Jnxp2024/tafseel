@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tafseel website draft</title>
+<meta name="claude:search" content="Draft of the Tafseel website, a custom furniture and full home furnishing brand in Sharjah. A white editorial one-page site with a room slideshow hero, a free design, 30 day and 2 year warranty offer, a section for businesses ordering with their own branding, eight full room designs, a searchable showcase of thirty-six furniture pieces, a 30 day timeline, a video wall and WhatsApp buttons. Images, video slots and the WhatsApp number are placeholders. Landing page, furniture catalogue site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Reem+Kufi:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: gallery-white editorial page; one dark cinematic hero, oversized serif numerals for the offer, product shots sit straight on the paper. */
+:root{
+  --paper:#ffffff; --ink:#1b1714; --mute:#6f665d; --line:#e7e1d9; --shell:#f5f2ed; --walnut:#7a4a2b; --olive:#5f6b3a; --glow:#f3d7a8;
+  --display:"Marcellus","Times New Roman",serif; --arabic:"Reem Kufi","Geeza Pro",Tahoma,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--walnut);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;padding:15px 24px;border-radius:999px;transition:background .25s,transform .25s}
+.btn:hover{background:var(--walnut);transform:translateY(-2px)}
+.label{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--walnut);padding-bottom:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:6;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand b{font:700 28px/1 var(--arabic);color:var(--walnut)}
+.brand i{font:400 19px/1 var(--display);font-style:normal;letter-spacing:.16em;text-transform:uppercase}
+.top nav{display:flex;gap:clamp(14px,2.4vw,34px);font-size:15px}
+.top nav a{text-decoration:none;color:var(--mute)}
+.top nav a:hover{color:var(--ink)}
+.top .btn{padding:10px 18px;font-size:15px}
+@media (max-width:820px){.top nav{display:none}}
+</style>
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="#top"><b lang="ar">تفصيل</b><i>Tafseel</i></a>
+  <nav><a href="#rooms">Full rooms</a><a href="#showcase">Pieces</a><a href="#how">30-day plan</a><a href="#work">Our work</a></nav>
+  <a class="btn" href="https://wa.me/971000000000">WhatsApp us</a>
+</div></header>
+
+<style>
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;min-height:560px;aspect-ratio:16/8;max-height:860px;width:100%;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:show 28s infinite}
+.hero img:nth-of-type(1){opacity:1}
+.hero img:nth-of-type(2){animation-delay:7s}.hero img:nth-of-type(3){animation-delay:14s}.hero img:nth-of-type(4){animation-delay:21s}
+@keyframes show{0%{opacity:0;transform:scale(1)}4%{opacity:1}25%{opacity:1}30%{opacity:0;transform:scale(1.08)}100%{opacity:0}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,11,9,.9) 0%,rgba(15,11,9,.45) 45%,rgba(15,11,9,.1) 75%)}
+.hero .copy{position:relative;width:100%;padding-bottom:clamp(28px,5vw,72px)}
+.hero .ar{text-align:left;font:500 clamp(18px,2.2vw,28px)/1.3 var(--arabic);color:var(--glow);margin-bottom:10px}
+.hero h1{font:400 clamp(40px,7.4vw,112px)/.98 var(--display);text-wrap:balance;max-width:14ch;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--glow)}
+.hero p{max-width:50ch;margin:20px 0 26px;color:#efe8de;font-size:clamp(17px,1.5vw,20px)}
+.hero .btn{background:#fff;color:var(--ink)}
+.hero .btn:hover{background:var(--glow)}
+.hero .ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);margin-left:10px}
+.hero .ghost:hover{background:rgba(255,255,255,.14)}
+@media (max-width:640px){.hero{aspect-ratio:auto;min-height:620px}.hero .ghost{margin:10px 0 0}}
+</style>
+<section class="hero">
+  <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174038_1ca78664-e2b4-4876-8757-a38c84084d3f.3d4d35f09e8f4162524ef3495cc4df13c28c027043d51e8192c986b8c8c60fdc.png" alt="" onerror="this.remove()"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174039_8387bfb1-4b67-4585-bb00-b868698fe986.0a65b8c4c6a263872992065de149489475478eec17a9be62ae9f18cc02f9a71d.png" alt="" onerror="this.remove()"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174041_e0d90594-3729-4577-aed0-a2976f29cf95.cc1a594e19d30db994d9d7e55d8297c9e96b8caba131b32032cda054e990ca7a.png" alt="" onerror="this.remove()"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174038_81018cf0-1b2a-4314-9a06-072c6f18551b.2acd1d2b64418b7373a0f2784fb81e45210c0cf0fbae692610b35e452417df8f.png" alt="" onerror="this.remove()">
+  <div class="shade"></div>
+  <div class="copy"><div class="wrap">
+    <div class="ar" lang="ar" dir="rtl">نصمم بيتك مجاناً وننفذه كاملاً</div>
+    <h1>We design your home <em>free.</em> Then we build all of it.</h1>
+    <p>One team designs every room, builds every piece in Sharjah and installs it. Finished in 30 days, with a 2-year warranty.</p>
+    <a class="btn" href="https://wa.me/971000000000">Book your free design</a><a class="btn ghost" href="#rooms">See the rooms</a>
+  </div></div>
+</section>
+
+<style>
+.offer{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.offer div{background:var(--paper);padding:clamp(26px,4vw,56px) clamp(18px,2.6vw,40px)}
+.offer b{display:block;font:400 clamp(60px,7.6vw,124px)/.9 var(--display);color:var(--walnut);font-variant-numeric:tabular-nums}
+.offer b sup{font-size:.28em;letter-spacing:.1em;vertical-align:top;margin-left:6px;color:var(--ink)}
+.offer h3{font:600 20px/1.3 var(--body);margin:16px 0 6px}
+.offer p{color:var(--mute);max-width:32ch}
+@media (max-width:1080px){.offer{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.offer{grid-template-columns:1fr}}
+</style>
+<section class="offer">
+  <div><b>0<sup>AED</sup></b><h3>Free design for your home</h3><p>We visit, measure and show you the full design of every room before you pay for anything.</p></div>
+  <div><b>1<sup>TEAM</sup></b><h3>Everything is on us</h3><p>Design, furniture, wall work, delivery and fitting. You deal with one team from start to finish.</p></div>
+  <div><b>30<sup>DAYS</sup></b><h3>Finished in a month</h3><p>From your approved design to a home you can live in.</p></div>
+  <div><b>2<sup>YEARS</sup></b><h3>Warranty on everything</h3><p>If anything we made needs fixing in the first two years, we repair it.</p></div>
+</section>
+
+<style>
+.run{overflow:hidden;border-bottom:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.run div{display:inline-block;animation:run 40s linear infinite;font:400 clamp(28px,4vw,54px)/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--ink)}
+.run span{margin:0 .6em}.run span:nth-child(even){color:var(--walnut);-webkit-text-stroke:0}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+<div class="run" aria-hidden="true"><div><span>Sofas</span><span>Majlis</span><span>Bedrooms</span><span>Kitchens</span><span>TV walls</span><span>Kids rooms</span><span>Gaming rooms</span><span>Libraries</span><span>Statues</span><span>Pet houses</span><span>Sofas</span><span>Majlis</span><span>Bedrooms</span><span>Kitchens</span><span>TV walls</span><span>Kids rooms</span><span>Gaming rooms</span><span>Libraries</span><span>Statues</span><span>Pet houses</span></div></div>
+
+<style>
+.show{padding-top:clamp(44px,7vw,104px);padding-bottom:clamp(40px,6vw,88px)}
+.show h2{font:400 clamp(34px,5.4vw,76px)/1.02 var(--display);text-wrap:balance;max-width:18ch;margin-bottom:clamp(22px,3vw,40px)}
+.show h2 em{font-style:normal;color:var(--walnut)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,44px) clamp(12px,2vw,28px)}
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3vw,48px) clamp(12px,2vw,28px)}
+.rooms .item:first-child{grid-column:1/-1}
+.rooms .item:first-child .pic{aspect-ratio:21/9}
+.rooms h3{font-size:clamp(24px,2.6vw,36px)}
+.item{display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.pic{position:relative;aspect-ratio:4/5;background:var(--shell);overflow:hidden}
+.pic.wide{aspect-ratio:3/2}
+.pic span{position:absolute;left:12px;top:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.item:hover .pic img{transform:scale(1.05)}
+.item h3{font:400 21px/1.2 var(--display);margin-top:8px}
+.item small{color:var(--mute);font-size:14px}
+.item u{font-size:14px;font-weight:600;color:var(--walnut);text-underline-offset:3px}
+.grp+.grp{padding-top:clamp(44px,6vw,88px)}
+.find{display:flex;align-items:center;gap:14px;border:1px solid var(--ink);border-radius:999px;padding:4px 6px 4px 22px;max-width:640px}
+.find label{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--walnut)}
+.find input{flex:1;min-width:0;border:0;background:transparent;font:400 17px/1.4 var(--body);color:var(--ink);padding:12px 8px}
+.find input:focus{outline:none}
+.find:focus-within{outline:2px solid var(--walnut);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 clamp(26px,4vw,48px)}
+.chips button{font:500 14px/1 var(--body);color:var(--ink);background:var(--shell);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.chips button:hover{background:var(--ink);color:#fff}
+.none{color:var(--mute);padding:8px 0 24px}
+.note{color:var(--mute);font-size:14px;margin-top:26px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rooms{grid-template-columns:1fr}.rooms .item:first-child .pic{aspect-ratio:3/2}}
+</style>
+<section class="wrap show" id="showcase">
+  <h2>Pick a room. Pick a piece. <em>Or send us your own idea.</em></h2>
+  <div class="find"><label for="q">Search</label><input id="q" type="search" placeholder="Search sofa, bed, kids, majlis, gaming..." autocomplete="off"></div>
+  <div class="chips"><button type="button" data-q="">All</button><button type="button" data-q="sofa">Sofas</button><button type="button" data-q="bed">Beds</button><button type="button" data-q="kids">Kids</button><button type="button" data-q="majlis">Majlis</button><button type="button" data-q="gaming">Gaming</button><button type="button" data-q="tv">TV</button><button type="button" data-q="books">Books</button><button type="button" data-q="outdoor">Outdoor</button><button type="button" data-q="pet">Pets</button><button type="button" data-q="room">Rooms</button></div>
+  <p class="none" id="none" hidden>Nothing matches. Send us a photo on WhatsApp and we will build it.</p>
+  <div class="grp" id="rooms"><div class="label">Full rooms · we design and build everything in it</div>
+  <div class="rooms">
+    <a class="item" data-k="bedroom room bed, headboard wall, sofa, tv wall, tv couch, side tables, wardrobe" href="https://wa.me/971000000000"><div class="pic wide"><span>Room 01</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174039_8387bfb1-4b67-4585-bb00-b868698fe986.0a65b8c4c6a263872992065de149489475478eec17a9be62ae9f18cc02f9a71d.png" alt="Bedroom design" onerror="this.remove()"></div><h3>Bedroom</h3><small>Bed, headboard wall, sofa, TV wall, TV couch, side tables, wardrobe</small><u>Get this room designed free</u></a>
+    <a class="item" data-k="gaming room room desk, shelf wall, wall panels, lounge sofa, console storage" href="https://wa.me/971000000000"><div class="pic wide"><span>Room 02</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174038_4508fbae-6ea1-4d75-866a-dc7ece584d21.c57531cf16711fa51d344136be65e3629b84c2fd0f609b87d3de25eceb749df1.png" alt="Gaming room design" onerror="this.remove()"></div><h3>Gaming room</h3><small>Desk, shelf wall, wall panels, lounge sofa, console storage</small><u>Get this room designed free</u></a>
+    <a class="item" data-k="book room room full-height shelves, ladder, reading chairs, window seat, desk" href="https://wa.me/971000000000"><div class="pic wide"><span>Room 03</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174041_e0d90594-3729-4577-aed0-a2976f29cf95.cc1a594e19d30db994d9d7e55d8297c9e96b8caba131b32032cda054e990ca7a.png" alt="Book room design" onerror="this.remove()"></div><h3>Book room</h3><small>Full-height shelves, ladder, reading chairs, window seat, desk</small><u>Get this room designed free</u></a>
+    <a class="item" data-k="meeting room room conference table, chairs, screen wall, credenza" href="https://wa.me/971000000000"><div class="pic wide"><span>Room 04</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174039_175c83b4-d832-4485-9ae5-4a033af02f05.5a65947776ea483975bebf763e541e29000241836464a9b996c9f3fb6a6720d8.png" alt="Meeting room design" onerror="this.remove()"></div><h3>Meeting room</h3><small>Conference table, chairs, screen wall, credenza</small><u>Get this room designed free</u></a>
+    <a class="item" data-k="majlis room u-shape seating, centre tables, wall cladding, coffee corner" href="https://wa.me/971000000000"><div class="pic wide"><span>Room 05</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174038_1ca78664-e2b4-4876-8757-a38c84084d3f.3d4d35f09e8f4162524ef3495cc4df13c28c027043d51e8192c986b8c8c60fdc.png" alt="Majlis design" onerror="this.remove()"></div><h3>Majlis</h3><small>U-shape seating, centre tables, wall cladding, coffee corner</small><u>Get this room designed free</u></a>
+    <a class="item" data-k="kids room room house bed, study desk, wardrobe, reading nook, toy storage" href="https://wa.me/971000000000"><div class="pic wide"><span>Room 06</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174040_62f6b202-9e8b-435b-93f9-564b86393412.b291b8a029c4700e549843b59328fb616f8fccc778d68504f58841158fa3046a.png" alt="Kids room design" onerror="this.remove()"></div><h3>Kids room</h3><small>House bed, study desk, wardrobe, reading nook, toy storage</small><u>Get this room designed free</u></a>
+    <a class="item" data-k="home cinema room recliner sofas, stepped platform, wall panels, snack counter" href="https://wa.me/971000000000"><div class="pic wide"><span>Room 07</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174039_d29ae801-1e96-4fe7-be99-e8969af17151.d13bb85aed67093f3d77df96499514a6b86facf1748c2022baa802ccef934485.png" alt="Home cinema design" onerror="this.remove()"></div><h3>Home cinema</h3><small>Recliner sofas, stepped platform, wall panels, snack counter</small><u>Get this room designed free</u></a>
+    <a class="item" data-k="dressing room room lit wardrobes, island, dressing table, bench" href="https://wa.me/971000000000"><div class="pic wide"><span>Room 08</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174038_81018cf0-1b2a-4314-9a06-072c6f18551b.2acd1d2b64418b7373a0f2784fb81e45210c0cf0fbae692610b35e452417df8f.png" alt="Dressing room design" onerror="this.remove()"></div><h3>Dressing room</h3><small>Lit wardrobes, island, dressing table, bench</small><u>Get this room designed free</u></a>
+  </div></div>
+  <div class="grp"><div class="label">Trending now · we can build these</div>
+  <div class="grid">
+    <a class="item" data-k="curved bouclé sofa any length, any fabric living couch" href="https://wa.me/971000000000"><div class="pic"><span>Image 01</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173139_25ad321d-5ee0-465c-bbfd-e996981ed483.dea1c5d5c29421c9d8689dda7e4bd5c8d3aeae6cfe39139c74d6e616c26d1178.png" alt="Curved bouclé sofa" onerror="this.remove()"></div><h3>Curved bouclé sofa</h3><small>Any length, any fabric</small><u>Ask the price</u></a>
+    <a class="item" data-k="deep modular corner sofa built to your room size living couch sectional" href="https://wa.me/971000000000"><div class="pic"><span>Image 02</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173141_935bab4a-66d1-4933-9e4f-2a7323ccc316.24fedc73cee5e10313668c6ac6d1025ccdddf4ac1bab1aaf562845709d726723.png" alt="Deep modular corner sofa" onerror="this.remove()"></div><h3>Deep modular corner sofa</h3><small>Built to your room size</small><u>Ask the price</u></a>
+    <a class="item" data-k="majlis seating set u-shape or l-shape arabic sofa" href="https://wa.me/971000000000"><div class="pic"><span>Image 03</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173140_a9ebb4ff-3aaf-4e26-9d94-5df5e0e7a2e0.1ed28c69873bab635fa8a859b2cae1c2206df45f87079d51700037db8c380c07.png" alt="Majlis seating set" onerror="this.remove()"></div><h3>Majlis seating set</h3><small>U-shape or L-shape</small><u>Ask the price</u></a>
+    <a class="item" data-k="channel-tufted bed queen, king or custom bedroom" href="https://wa.me/971000000000"><div class="pic"><span>Image 04</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173141_3d166bb8-ba99-45a6-a5db-2cc0f9942b4e.3ef6fc4cc7db90f07b52ceff6831db0b9a37744831599850db75a5dda9fb5062.png" alt="Channel-tufted bed" onerror="this.remove()"></div><h3>Channel-tufted bed</h3><small>Queen, king or custom</small><u>Ask the price</u></a>
+    <a class="item" data-k="fluted tv wall fitted to your wall tv unit living" href="https://wa.me/971000000000"><div class="pic"><span>Image 05</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173142_aeda9838-383f-41ea-813e-033524956939.c27115dcc2a6866a8af1da4d58391a4a50ccf37ef4fdf6ce88b0f026d2537ff4.png" alt="Fluted TV wall" onerror="this.remove()"></div><h3>Fluted TV wall</h3><small>Fitted to your wall</small><u>Ask the price</u></a>
+    <a class="item" data-k="arched-mirror dressing table with lit mirror and drawers bedroom makeup vanity" href="https://wa.me/971000000000"><div class="pic"><span>Image 06</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173140_b5ef9ad4-28ef-48e3-9113-76be4ad89ab4.fb1f1c8789e15224f9b355f6ff84dfafe2892bdfbef8171cecd6fb7ba114b0ed.png" alt="Arched-mirror dressing table" onerror="this.remove()"></div><h3>Arched-mirror dressing table</h3><small>With lit mirror and drawers</small><u>Ask the price</u></a>
+    <a class="item" data-k="round stone dining set four to ten seats dining table chairs" href="https://wa.me/971000000000"><div class="pic"><span>Image 07</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173139_a23d01a8-9547-4199-9b0d-8a138dc49b76.dc957c48dcd300562c3ccd7343ddcd5730659c586cb4641ac117f6c649b1f8b3.png" alt="Round stone dining set" onerror="this.remove()"></div><h3>Round stone dining set</h3><small>Four to ten seats</small><u>Ask the price</u></a>
+    <a class="item" data-k="freeform coffee tables single or nesting set living table" href="https://wa.me/971000000000"><div class="pic"><span>Image 08</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173139_6cedf229-7ec1-4c4a-b897-80027dc6cf21.91ac30199ffb5edd187fdf27a13d28f515543a0eb5eb4a6daf8de5418b7e83d3.png" alt="Freeform coffee tables" onerror="this.remove()"></div><h3>Freeform coffee tables</h3><small>Single or nesting set</small><u>Ask the price</u></a>
+    <a class="item" data-k="barrel accent chair velvet, bouclé or leather armchair living" href="https://wa.me/971000000000"><div class="pic"><span>Image 09</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173140_a7f4903d-ceff-41bc-bff3-1a748d6935f5.a384a0b43e678510e35c584623ec945fc7cf55fc4587caf0308a079202700978.png" alt="Barrel accent chair" onerror="this.remove()"></div><h3>Barrel accent chair</h3><small>Velvet, bouclé or leather</small><u>Ask the price</u></a>
+    <a class="item" data-k="fluted sideboard any width and finish storage cabinet dining" href="https://wa.me/971000000000"><div class="pic"><span>Image 10</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173145_69856a85-d829-4d9d-9edf-60f3f6629858.685502c398d7c743421588db860a6ef25ecdb526bf3f5c5b4bf3b287cc32186c.png" alt="Fluted sideboard" onerror="this.remove()"></div><h3>Fluted sideboard</h3><small>Any width and finish</small><u>Ask the price</u></a>
+    <a class="item" data-k="pet house sized for your pet dog cat" href="https://wa.me/971000000000"><div class="pic"><span>Image 11</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173138_fb8388ff-02fc-4ea3-bac2-9c69e70579a2.2b23057a0d2499b904f344504fcf8fc115e9225535c75a5327eb1baa1f332cb0.png" alt="Pet house" onerror="this.remove()"></div><h3>Pet house</h3><small>Sized for your pet</small><u>Ask the price</u></a>
+    <a class="item" data-k="walk-in wardrobe designed around your room closet bedroom storage" href="https://wa.me/971000000000"><div class="pic"><span>Image 12</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173142_8451ee42-736d-4d5c-849f-bcf88c9bf541.4b32dcd596b4390d78fbd10f6271facfa995281ffde8dd38b581f9fec7c87e44.png" alt="Walk-in wardrobe" onerror="this.remove()"></div><h3>Walk-in wardrobe</h3><small>Designed around your room</small><u>Ask the price</u></a>
+  </div></div>
+  <div class="grp"><div class="label">One of a kind · made only for you</div>
+  <div class="grid">
+    <a class="item" data-k="falcon sculpture any size and finish statue decor art" href="https://wa.me/971000000000"><div class="pic"><span>Image 13</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173521_64352e09-4736-4a9e-b1b2-2cef139ee647.4d56f8e37eafa720887a377485c273c109b38e3f890e5f156a84539641db6999.png" alt="Falcon sculpture" onerror="this.remove()"></div><h3>Falcon sculpture</h3><small>Any size and finish</small><u>Ask the price</u></a>
+    <a class="item" data-k="round bed with wraparound headboard bedroom" href="https://wa.me/971000000000"><div class="pic"><span>Image 14</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173518_40895488-da9c-4c3f-ad99-e19e7db4f7ff.e542871f14d52b8c880a5373b98ce8f276b48f5c8c9c854214f204a219e6d63d.png" alt="Round bed" onerror="this.remove()"></div><h3>Round bed</h3><small>With wraparound headboard</small><u>Ask the price</u></a>
+    <a class="item" data-k="backlit bar counter built to your space coffee counter stools" href="https://wa.me/971000000000"><div class="pic"><span>Image 15</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173519_20e43f3a-8dab-46a1-873c-ea3b46f173ce.e5f15f887d1c4428bce23810ed6d592cf7b9fca0e299928fcf2b6d5f6bcace71.png" alt="Backlit bar counter" onerror="this.remove()"></div><h3>Backlit bar counter</h3><small>Built to your space</small><u>Ask the price</u></a>
+    <a class="item" data-k="wave bookshelf any height and width books library shelf" href="https://wa.me/971000000000"><div class="pic"><span>Image 16</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173520_aabadeb8-5ac2-429e-8c2b-cac4357088f0.6bae53d8c3f7d7f5293f07d100b7d8f896e767d19538d520b557a3c35a12dc62.png" alt="Wave bookshelf" onerror="this.remove()"></div><h3>Wave bookshelf</h3><small>Any height and width</small><u>Ask the price</u></a>
+    <a class="item" data-k="kids house bed single or bunk children bedroom" href="https://wa.me/971000000000"><div class="pic"><span>Image 17</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173519_f3c3b667-4fc0-4367-8945-8c7f5d484a34.38b1bc94f24067edce8bc51275093fe4aff1eaa6737fd1b3efdedad9ca8ae5dc.png" alt="Kids house bed" onerror="this.remove()"></div><h3>Kids house bed</h3><small>Single or bunk</small><u>Ask the price</u></a>
+    <a class="item" data-k="cat tower platforms and pods to order pet" href="https://wa.me/971000000000"><div class="pic"><span>Image 18</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173520_b2327d1a-0f41-4e63-bd93-288cde118339.53169e34bafa9d39b48af72c736a977bed0b6f42651473578ada5c5b5b89e972.png" alt="Cat tower" onerror="this.remove()"></div><h3>Cat tower</h3><small>Platforms and pods to order</small><u>Ask the price</u></a>
+    <a class="item" data-k="garden daybed with canopy and cushions outdoor" href="https://wa.me/971000000000"><div class="pic"><span>Image 19</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173519_fbc83dc7-9203-4c44-8cc5-885a47fe8283.623db4bdd14fa2c392aae0362ae982b7a0fa0426a8217c98b1061974590868d4.png" alt="Garden daybed" onerror="this.remove()"></div><h3>Garden daybed</h3><small>With canopy and cushions</small><u>Ask the price</u></a>
+    <a class="item" data-k="console and arch mirror stone-look top entrance hallway" href="https://wa.me/971000000000"><div class="pic"><span>Image 20</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173518_fde3d05a-3899-4c35-918c-5d795788259f.0b3ee16746e92aaf200621f2c224810eaa3a36ebb851a59f1fc0dbcfaff0f317.png" alt="Console and arch mirror" onerror="this.remove()"></div><h3>Console and arch mirror</h3><small>Stone-look top</small><u>Ask the price</u></a>
+    <a class="item" data-k="hanging pod chair indoor or outdoor swing" href="https://wa.me/971000000000"><div class="pic"><span>Image 21</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173522_3d1d482c-b227-4732-9e31-94a420288053.d631b718bc827f348cb96e83d80b50e6c06bb10d8bbe70edbe4ea86a32c39b89.png" alt="Hanging pod chair" onerror="this.remove()"></div><h3>Hanging pod chair</h3><small>Indoor or outdoor</small><u>Ask the price</u></a>
+    <a class="item" data-k="arabic coffee corner arched niches with lighting majlis cabinet" href="https://wa.me/971000000000"><div class="pic"><span>Image 22</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173520_45efc1c5-32cc-41fd-8c5c-65c0b3229ed6.f4a8f401a1bed15bc86eadcf6715dfe1bd00231216ab6c47032cf4f5195d6ef6.png" alt="Arabic coffee corner" onerror="this.remove()"></div><h3>Arabic coffee corner</h3><small>Arched niches with lighting</small><u>Ask the price</u></a>
+    <a class="item" data-k="gaming and study desk with shelf wall office gamer" href="https://wa.me/971000000000"><div class="pic"><span>Image 23</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173521_881253ba-7922-489d-9a25-09f9471d4368.76b1a225e8bf214d440e8cfb410e0b2b6f627883081551c466fba5ead5952549.png" alt="Gaming and study desk" onerror="this.remove()"></div><h3>Gaming and study desk</h3><small>With shelf wall</small><u>Ask the price</u></a>
+    <a class="item" data-k="entrance bench cabinet shoe storage and mirror hallway" href="https://wa.me/971000000000"><div class="pic"><span>Image 24</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_173522_352a67f0-e14c-467a-9c7b-db8ef25c0bae.27f5d4521c6e713cb4b9181ca07125bf761dfec1dd567b633d7f40b2a43e22d6.png" alt="Entrance bench cabinet" onerror="this.remove()"></div><h3>Entrance bench cabinet</h3><small>Shoe storage and mirror</small><u>Ask the price</u></a>
+  </div></div>
+  <div class="grp"><div class="label">You will not find these in a showroom</div>
+  <div class="grid">
+    <a class="item" data-k="floating led bed glow light under the frame bedroom" href="https://wa.me/971000000000"><div class="pic"><span>Image 25</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174034_51a51006-76d8-4522-8b10-719ed549008f.70f46dedee89e374ab2d1843c88e1de665e0245c7822a5b4f6a770bac27f14ab.png" alt="Floating LED bed" onerror="this.remove()"></div><h3>Floating LED bed</h3><small>Glow light under the frame</small><u>Ask the price</u></a>
+    <a class="item" data-k="secret door bookcase hides a room behind it hidden library shelf" href="https://wa.me/971000000000"><div class="pic"><span>Image 26</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174033_cb06c893-1ed8-4357-a545-7846bc656303.0f311895fcfa307fab9a21be2fe6351ed54a74329566c4faba16b1158b7eb4b6.png" alt="Secret door bookcase" onerror="this.remove()"></div><h3>Secret door bookcase</h3><small>Hides a room behind it</small><u>Ask the price</u></a>
+    <a class="item" data-k="circle conversation sofa seats the whole family living round couch majlis" href="https://wa.me/971000000000"><div class="pic"><span>Image 27</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174032_9ec1cb72-8a24-4081-97dd-8e92e6d2c99e.3369f1ccce9077a3174d01325cd0190506a8a5a370b3034d9515e22ea09dd5ea.png" alt="Circle conversation sofa" onerror="this.remove()"></div><h3>Circle conversation sofa</h3><small>Seats the whole family</small><u>Ask the price</u></a>
+    <a class="item" data-k="reading pod with built-in light chair library books" href="https://wa.me/971000000000"><div class="pic"><span>Image 28</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174032_8b4e6f7b-b028-4c07-a511-adcc7735392f.f1f36a4cc981b50f9afb438ae4ab454a4c8ab519a659c2dd6f649a746fc78c79.png" alt="Reading pod" onerror="this.remove()"></div><h3>Reading pod</h3><small>With built-in light</small><u>Ask the price</u></a>
+    <a class="item" data-k="tree bookshelf any height books kids shelf" href="https://wa.me/971000000000"><div class="pic"><span>Image 29</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174034_7ebfeec4-5ea9-4ce7-bde4-a081f29a7fe3.f794fda68cfa4ca8e33c9c54efdb5b0fd7b56beacb784eba8f1a422aafb6270b.png" alt="Tree bookshelf" onerror="this.remove()"></div><h3>Tree bookshelf</h3><small>Any height</small><u>Ask the price</u></a>
+    <a class="item" data-k="race car bed any colour kids children bedroom" href="https://wa.me/971000000000"><div class="pic"><span>Image 30</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174035_e7b875f8-b0c8-4065-af72-d2d46baef7ee.46f8a9f05ba6341bde04bbf67111243bd79bbdcc4deca645f8619edeef8740ea.png" alt="Race car bed" onerror="this.remove()"></div><h3>Race car bed</h3><small>Any colour</small><u>Ask the price</u></a>
+    <a class="item" data-k="fold-away wall bed folds away in seconds murphy small room" href="https://wa.me/971000000000"><div class="pic"><span>Image 31</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174242_01f57fe2-f8aa-4a6a-aa7c-04d1245db8f2.77cfa320826112f90ff733aaea6f09fe9bd9580b4416a1cf071aea6c772c42e2.png" alt="Fold-away wall bed" onerror="this.remove()"></div><h3>Fold-away wall bed</h3><small>Folds away in seconds</small><u>Ask the price</u></a>
+    <a class="item" data-k="rotating tv partition turns to face either room tv unit divider" href="https://wa.me/971000000000"><div class="pic"><span>Image 32</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174033_a574e7f4-90d6-4789-88f1-f4a67298efcb.aa40a5d29b28d034706faf5a276e5667e2a625c6126935d38d45e154be8c7c8a.png" alt="Rotating TV partition" onerror="this.remove()"></div><h3>Rotating TV partition</h3><small>Turns to face either room</small><u>Ask the price</u></a>
+    <a class="item" data-k="oud and perfume cabinet glass shelves with lighting bukhoor display" href="https://wa.me/971000000000"><div class="pic"><span>Image 33</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174035_14bc29fa-9ae6-4f3b-a4f8-b8cafa089061.53ad34421a7f8326a6a03033dd15ad1cdc872d8eb3638a419b6e52cb13cc7e26.png" alt="Oud and perfume cabinet" onerror="this.remove()"></div><h3>Oud and perfume cabinet</h3><small>Glass shelves with lighting</small><u>Ask the price</u></a>
+    <a class="item" data-k="chess table set stone board, two chairs game" href="https://wa.me/971000000000"><div class="pic"><span>Image 34</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174032_ab4502c6-1b0b-4c94-ac3b-03c7d80137da.95ecf4b917f917a655e4d9e8b2205afafcc8794377f8a16d5e6c8fc111db935f.png" alt="Chess table set" onerror="this.remove()"></div><h3>Chess table set</h3><small>Stone board, two chairs</small><u>Ask the price</u></a>
+    <a class="item" data-k="swing sofa indoor or garden majlis outdoor" href="https://wa.me/971000000000"><div class="pic"><span>Image 35</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174034_36917348-7e94-4f62-8b97-b5996f081450.ec67bb0fee34a98d617c13a291f7d1880300c26d6483ff27420e47d785aad9cc.png" alt="Swing sofa" onerror="this.remove()"></div><h3>Swing sofa</h3><small>Indoor or garden</small><u>Ask the price</u></a>
+    <a class="item" data-k="playhouse loft bed with slide and den kids children bedroom" href="https://wa.me/971000000000"><div class="pic"><span>Image 36</span><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_174035_5cc91fcb-002e-46f3-855c-c5d0e247c005.41b58e50eb7729613d0e57d344bf6318e83bbbf2b17fcb6806125ac66a0c6982.png" alt="Playhouse loft bed" onerror="this.remove()"></div><h3>Playhouse loft bed</h3><small>With slide and den</small><u>Ask the price</u></a>
+  </div></div>
+  <p class="note">Images are design renders. Everything is made to your measurements.</p>
+</section>
+
+<style>
+.photo{background:var(--shell);padding:clamp(44px,7vw,96px) 0}
+.photo .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.photo h2{font:400 clamp(30px,4.6vw,64px)/1.04 var(--display);text-wrap:balance;max-width:17ch}
+.photo p{color:var(--mute);max-width:40ch;margin-bottom:18px}
+</style>
+<section class="photo">
+  <div class="wrap">
+    <h2>Seen something else you like? Send the photo.</h2>
+    <div>
+      <p>Send any picture or link on WhatsApp with your room size. We reply with a price and a build time.</p>
+      <a class="btn" href="https://wa.me/971000000000">Send a photo</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.own{padding:clamp(48px,8vw,112px) 0;border-bottom:1px solid var(--line)}
+.own .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,80px);align-items:end}
+.own h2{font:400 clamp(34px,5.4vw,76px)/1.02 var(--display);text-wrap:balance}
+.own h2 em{font-style:normal;color:var(--walnut)}
+.own p{color:var(--mute);max-width:44ch;margin-bottom:20px}
+.own ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.own li{background:var(--shell);border-radius:999px;padding:8px 14px;font-size:14px}
+@media (max-width:760px){.own .wrap{grid-template-columns:1fr}}
+</style>
+<section class="own" id="brand">
+  <div class="wrap">
+    <div><div class="label">For businesses and brands</div><h2>Your furniture, <em>your own brand on it.</em></h2></div>
+    <div>
+      <p>Any brand or business in the UAE can order from us. We build to your design and put your own logo and branding on every piece.</p>
+      <ul><li>Hotels</li><li>Cafés and restaurants</li><li>Offices</li><li>Shops and showrooms</li><li>Furniture brands</li></ul>
+      <a class="btn" href="https://wa.me/971000000000">Ask about your brand</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.plan{padding-top:clamp(48px,8vw,112px);padding-bottom:clamp(44px,7vw,96px)}
+.plan h2{font:400 clamp(34px,5.4vw,76px)/1.02 var(--display);text-wrap:balance;max-width:16ch;margin-bottom:clamp(26px,4vw,56px)}
+.plan ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.plan li{padding:22px clamp(14px,2vw,28px) 0 0;position:relative}
+.plan li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--walnut)}
+.plan b{font:400 clamp(26px,3vw,40px)/1 var(--display);color:var(--walnut);font-variant-numeric:tabular-nums}
+.plan h3{font:600 18px/1.3 var(--body);margin:12px 0 6px}
+.plan p{color:var(--mute);font-size:16px;max-width:28ch}
+@media (max-width:860px){.plan ol{grid-template-columns:1fr 1fr;row-gap:28px}}
+@media (max-width:480px){.plan ol{grid-template-columns:1fr}}
+</style>
+<section class="wrap plan" id="how">
+  <div class="label">The 30-day plan</div>
+  <h2>From empty rooms to a finished home in one month</h2>
+  <ol>
+    <li><b>Day 1–3</b><h3>Free visit and measuring</h3><p>We come to your home, measure every room and hear what you want.</p></li>
+    <li><b>Day 4–7</b><h3>Your free design</h3><p>We show you the design of each room. You change anything you like.</p></li>
+    <li><b>Day 8–24</b><h3>We build everything</h3><p>Every piece is made to order in Sharjah.</p></li>
+    <li><b>Day 25–30</b><h3>Delivery and fitting</h3><p>We install it all and hand you a finished home.</p></li>
+  </ol>
+</section>
+
+<style>
+/* video wall: no cards, no controls, no click */
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.slot{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--shell)}
+.slot+.slot{border-left:1px solid var(--line)}
+.slot span{position:absolute;left:14px;top:14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+@media (max-width:760px){.wall{grid-template-columns:repeat(2,1fr)}.slot:nth-child(n+3){display:none}}
+</style>
+<section id="work">
+  <div class="wrap"><div class="label">Real work from the workshop</div></div>
+  <div class="wall">
+    <div class="slot"><span>Video 01 loops here</span><video autoplay muted loop playsinline disablepictureinpicture preload="metadata" src="media/01.mp4"></video></div>
+    <div class="slot"><span>Video 02 loops here</span><video autoplay muted loop playsinline disablepictureinpicture preload="metadata" src="media/02.mp4"></video></div>
+    <div class="slot"><span>Video 03 loops here</span><video autoplay muted loop playsinline disablepictureinpicture preload="metadata" src="media/03.mp4"></video></div>
+    <div class="slot"><span>Video 04 loops here</span><video autoplay muted loop playsinline disablepictureinpicture preload="metadata" src="media/04.mp4"></video></div>
+  </div>
+</section>
+
+<style>
+.end{background:var(--ink);color:var(--paper);padding:clamp(56px,9vw,128px) 0}
+.end h2{font:400 clamp(40px,7vw,108px)/1 var(--display);max-width:13ch;text-wrap:balance;margin-bottom:28px}
+.end h2 em{font-style:normal;color:var(--glow)}
+.end .btn{background:var(--paper);color:var(--ink)}
+.end .btn:hover{background:var(--glow)}
+.end small{display:block;color:#b9afa4;margin-top:14px;font-size:14px}
+.float{position:fixed;right:16px;bottom:16px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:5}
+</style>
+<footer class="end">
+  <div class="wrap">
+    <h2>Your free design starts with <em>one message.</em></h2>
+    <a class="btn" href="https://wa.me/971000000000">Chat on WhatsApp</a>
+    <small>WhatsApp: +971 00 000 0000 (placeholder number)</small>
+  </div>
+</footer>
+<a class="btn float" href="https://wa.me/971000000000" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+<script>
+(function(){var q=document.getElementById('q'),none=document.getElementById('none');
+function run(){var w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),any=false;
+document.querySelectorAll('.grp').forEach(function(g){var n=0;g.querySelectorAll('.item').forEach(function(a){var k=a.dataset.k,ok=w.every(function(x){return k.indexOf(x)>-1});a.hidden=!ok;if(ok)n++});g.hidden=!n;if(n)any=true});
+none.hidden=any}
+q.addEventListener('input',run);
+document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){q.value=b.dataset.q;run()})});})();
+</script>
+
+</body>
+</html>
