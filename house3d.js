@@ -32,7 +32,7 @@ async function start() {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
-  scene.add(new THREE.HemisphereLight(0xfff6ea, 0xcbb9a0, 0.55));
+  scene.add(new THREE.HemisphereLight(0xfff6ea, 0xcbb9a0, 0.8));
   const sun = new THREE.DirectionalLight(0xffe9cc, 2.6);
   sun.position.set(10, 20, 12);
   sun.castShadow = true;
@@ -112,9 +112,9 @@ async function start() {
   const C = {
     wall: { c: '#f6f2ea', k: 'paint' }, slab: { c: '#cfc5b5', k: 'paint' },
     marble: { c: '#ddd3c2', k: 'marble' }, wood: { c: '#c79e75', k: 'planks' }, deck: { c: '#a9774c', k: 'wood' }, deck2: { c: '#b98b60', k: 'wood' },
-    walnut: { c: '#6b4630', k: 'wood', pm: 1.3 }, walnut2: { c: '#8a6244', k: 'wood', pm: 1.9 }, oak: { c: '#c8a27a', k: 'wood' },
+    walnut: { c: '#6b4630', k: 'wood', pm: 2.1 }, walnut2: { c: '#8a6244', k: 'wood', pm: 2.9 }, oak: { c: '#c8a27a', k: 'wood' },
     cream: { c: '#f1e8da', k: 'fabric' }, olive: { c: '#6d7647', k: 'fabric' }, sand: { c: '#d9c9ae', k: 'fabric' }, blush: { c: '#d9b39c', k: 'fabric' }, linen: { c: '#ffffff', k: 'fabric' },
-    rug: { c: '#e6dccb', k: 'rug' }, dark: { c: '#26211d', k: 'satin' }, steel: { c: '#c9c9c7', k: 'metal' }, brass: { c: '#c9a25a', k: 'metal' },
+    rug: { c: '#e6dccb', k: 'rug' }, dark: { c: '#26211d', k: 'satin' }, steel: { c: '#d4d4d2', k: 'satin' }, brass: { c: '#c9a25a', k: 'metal' },
     glass: { c: '#cfe6ea', k: 'glass' }, ceramic: { c: '#ffffff', k: 'gloss' }, stone: { c: '#efe9de', k: 'gloss' }, water: { c: '#9fd0d8', k: 'gloss' },
     green: { c: '#4d7a48', k: 'leaf' }, green2: { c: '#3c6a3c', k: 'leaf' }, pot: { c: '#b46a4b', k: 'paint' },
     glow: { c: '#ffd9a0', k: 'emit' }, screen: { c: '#11161c', k: 'gloss' }, art: { c: '#c9b79a', k: 'paint' }
@@ -569,6 +569,7 @@ async function start() {
     cam.r += (goal.r - cam.r) * k; cam.el += (goal.el - cam.el) * k; cam.ty += (goal.ty - cam.ty) * k;
     camera.position.set(cx * Math.cos(cam.el) * cam.r, cam.ty + Math.sin(cam.el) * cam.r, cz * Math.cos(cam.el) * cam.r);
     camera.lookAt(0, cam.ty, 0);
+    sun.position.set(Math.sin(az + 0.7) * 15, 20, Math.cos(az + 0.7) * 15);
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
