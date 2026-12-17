@@ -22,4 +22,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://jnxp2024.github.io/tafseel/sitemap.xml
+Sitemap: https://tafseelinteriors.ae/sitemap.xml
