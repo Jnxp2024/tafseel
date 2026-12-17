@@ -510,6 +510,8 @@ async function start() {
   scene.add(ground);
 
   // ---------- real textures and furniture models (loaded after first paint) ----------
+  const real = { g: null, a: 0, mats: [] };
+  const REAL_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/hf_20261217_205939_22a981f2-3e07-4a4a-b496-58b6af1bc711.glb';
   const allMats = () => units.flatMap((f) => f.mats);
   const TL = new THREE.TextureLoader(); TL.setCrossOrigin('anonymous');
   const HF = 'https://wsrv.nl/?url=d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/';
@@ -532,6 +534,16 @@ async function start() {
     let GLTFLoader;
     try { ({ GLTFLoader } = await import('./vendor/GLTFLoader.js')); } catch (e) { return; }
     const L = new GLTFLoader();
+    L.setCrossOrigin('anonymous');
+    L.load(REAL_URL, (gl) => {
+      const m = gl.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+      const k = 12.5 / Math.max(sz.x, sz.z);
+      const holder = new THREE.Group();
+      m.position.set(-c.x, -box.min.y, -c.z); holder.add(m); holder.scale.setScalar(k); holder.position.y = -0.22;
+      holder.userData.floor = 0;
+      m.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.material.envMapIntensity = 0.6; o.material.userData.o = 1; real.mats.push(o.material); } });
+      holder.visible = false; scene.add(holder); real.g = holder; real.h = sz.y * k; setGoal();
+    }, undefined, () => {});
     const load = (u) => new Promise((res) => L.load(u, (g) => res(g.scene), undefined, () => res(null)));
     const [chairM, vaseM, plantM] = await Promise.all(['SheenChair', 'GlassVaseFlowers', 'Plant'].map((n) => load('./models/' + n + '.glb')));
     const sofaM = null;
@@ -585,7 +597,7 @@ async function start() {
   const caps = [...root.querySelectorAll('.cap')];
 
   function setGoal() {
-    if (sel < 0) { goal.r = Math.max(38, 40 / aspect); goal.el = 0.42; goal.ty = 3.8; }
+    if (sel < 0) { goal.r = Math.max(38, 40 / aspect); goal.el = real.g ? 0.5 : 0.42; goal.ty = real.g ? real.h * 0.4 : 3.8; }
     else if (sel === 0) { goal.r = Math.max(33, 40 / aspect); goal.el = 0.82; goal.ty = 0.4; }
     else { goal.r = Math.max(21, 26 / aspect); goal.el = 0.8; goal.ty = 0.9; }
   }
@@ -621,7 +633,7 @@ async function start() {
     const r = el.getBoundingClientRect();
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera);
-    const hit = ray.intersectObjects(units.filter((f) => f.g.visible).map((f) => f.g), true).find((h) => h.object.visible);
+    const hit = ray.intersectObjects(units.filter((f) => f.g.visible).map((f) => f.g).concat(real.g && real.g.visible ? [real.g] : []), true).find((h) => h.object.visible);
     if (!hit) { if (sel >= 0) select(-1); return; }
     let o = hit.object;
     while (o && o.userData.floor === undefined) o = o.parent;
@@ -638,7 +650,7 @@ async function start() {
     const cx = Math.sin(az), cz = Math.cos(az);
     units.forEach((f, i) => {
       const ty = f === site ? SITE_Y : (sel < 0 ? i * STEP : (i === sel ? 0 : (i < sel ? -8 : 8)));
-      const ta = f === site ? (sel <= 0 ? 1 : 0) : (sel < 0 || i === sel ? 1 : 0);
+      const ta = f === site ? (sel <= 0 ? 1 : 0) : (sel < 0 ? (real.g ? 0 : 1) : (i === sel ? 1 : 0));
       f.y += (ty - f.y) * k; f.alpha += (ta - f.alpha) * k;
       f.g.position.y = f.y;
       f.g.visible = f.alpha > 0.02;
@@ -656,6 +668,11 @@ async function start() {
       }
       for (const l of f.lights) l.intensity = l.userData.p * f.alpha;
     });
+    if (real.g) {
+      real.a += ((sel < 0 ? 1 : 0) - real.a) * k;
+      real.g.visible = real.a > 0.02;
+      for (const m of real.mats) { const tr = real.a < 0.985; m.opacity = real.a; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } }
+    }
     cam.r += (goal.r - cam.r) * k; cam.el += (goal.el - cam.el) * k; cam.ty += (goal.ty - cam.ty) * k;
     camera.position.set(cx * Math.cos(cam.el) * cam.r, cam.ty + Math.sin(cam.el) * cam.r, cz * Math.cos(cam.el) * cam.r);
     camera.lookAt(0, cam.ty, 0);
