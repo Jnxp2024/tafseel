@@ -154,10 +154,10 @@ html.seen #intro{display:none}
 .h3d .stage.zoomed:active{cursor:grabbing}
 .h3d .pan{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
 .h3d .pan.ease{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
-.h3d .v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transform:scale(1.07) translateY(-2%);filter:blur(8px);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter .7s ease;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.h3d .v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 72%,transparent 100%);opacity:0;transform:scale(1.07) translateY(-2%);filter:blur(8px);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter .7s ease;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .h3d .v.on{opacity:1;transform:none;filter:none}
 .h3d .v.out{opacity:0;transform:scale(.93) translateY(3%);filter:blur(8px)}
-.h3d .zm{position:absolute;inset-inline-end:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:2}
+.h3d .zm{position:absolute;inset-inline-start:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:2}
 .h3d .zm button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);font:500 22px/1 var(--body);cursor:pointer;display:grid;place-items:center}
 .h3d .cap{color:var(--ink);font-size:18px;min-height:1.6em;max-width:60ch}
 .h3d .hint{color:var(--mute);font-size:14px;margin:6px 0 20px}
