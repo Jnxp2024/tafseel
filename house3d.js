@@ -37,7 +37,7 @@ async function start() {
   sun.position.set(10, 20, 12);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 18, bottom: -10, near: 1, far: 70 });
+  Object.assign(sun.shadow.camera, { left: -19, right: 19, top: 20, bottom: -16, near: 1, far: 80 });
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.035; sun.shadow.radius = 5;
   scene.add(sun);
 
@@ -109,7 +109,13 @@ async function start() {
     g.fillStyle = '#808080'; g.fillRect(0, 0, s, s);
     for (let i = 0; i < 2600; i++) { const v = 110 + Math.floor(rnd() * 40); g.fillStyle = `rgba(${v},${v},${v},.5)`; g.beginPath(); g.arc(rnd() * s, rnd() * s, 1 + rnd() * 5, 0, 7); g.fill(); }
   }, 3, 2, false);
+  const grassTex = canvasTex(512, (g, s) => {
+    g.fillStyle = '#7c9f58'; g.fillRect(0, 0, s, s);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = `hsla(${80 + rnd() * 30},${35 + rnd() * 20}%,${30 + rnd() * 28}%,.55)`; g.fillRect(rnd() * s, rnd() * s, 1 + rnd() * 2, 2 + rnd() * 4); }
+  }, 7, 8);
   const C = {
+    grass: { c: '#ffffff', k: 'grass' }, pave: { c: '#cdc6ba', k: 'pave' }, pool: { c: '#58bcd2', k: 'gloss' }, bush: { c: '#4a7446', k: 'bush' }, bush2: { c: '#5d8a4e', k: 'bush' },
+    trunk: { c: '#8a6a4a', k: 'wood' }, pearl: { c: '#ecebe7', k: 'gloss' }, graphite: { c: '#3b3f44', k: 'gloss' }, tyre: { c: '#1c1c1c', k: 'paint0' },
     wall: { c: '#f6f2ea', k: 'paint' }, slab: { c: '#cfc5b5', k: 'paint' },
     marble: { c: '#ddd3c2', k: 'marble' }, wood: { c: '#c79e75', k: 'planks' }, deck: { c: '#a9774c', k: 'wood' }, deck2: { c: '#b98b60', k: 'wood' },
     walnut: { c: '#6b4630', k: 'wood', pm: 2.1 }, walnut2: { c: '#8a6244', k: 'wood', pm: 2.9 }, oak: { c: '#c8a27a', k: 'wood' },
@@ -131,6 +137,10 @@ async function start() {
       case 'glass': Object.assign(p, { roughness: 0.04, metalness: 0.1, envMapIntensity: 1.6 }); break;
       case 'gloss': Object.assign(p, { roughness: 0.18, envMapIntensity: 0.9 }); break;
       case 'satin': Object.assign(p, { roughness: 0.45 }); break;
+      case 'grass': Object.assign(p, { map: grassTex, roughness: 1, envMapIntensity: 0.2 }); break;
+      case 'pave': Object.assign(p, { map: marble, roughness: 0.7, envMapIntensity: 0.3 }); break;
+      case 'bush': Object.assign(p, { roughness: 0.95, envMapIntensity: 0.25 }); break;
+      case 'paint0': Object.assign(p, { roughness: 0.9 }); break;
       case 'leaf': Object.assign(p, { roughness: 0.8, flatShading: true }); break;
       case 'emit': Object.assign(p, { emissive: tok.c, emissiveIntensity: 2.2, roughness: 0.4 }); break;
       default: Object.assign(p, { roughness: 0.88, bumpMap: plaster, bumpScale: 0.6 });
@@ -413,16 +423,68 @@ async function start() {
   plant(f2, 0.9, 5.0); plant(f2, -3.5, 0.4, 0.9); plant(f2, 3.4, 0.3, 0.9); plant(f2, 3.5, 4.2, 0.7);
   f2.lamp(0, 2.2, -3.0); f2.lamp(-1.6, 2.0, 2.8, 8);
 
+  // ---------- garden, parking and boundary (shown with all floors and with the ground floor) ----------
+  const site = makeFloor(0);
+  const SITE_Y = -0.3;
+  {
+    const f = site, G = 0.06;
+    f.box(19, G, 22, C.grass, 1.5, 0, -1);
+    f.box(5.6, 0.03, 9.4, C.pave, 7.9, G, 5.3);                               // driveway
+    f.box(1.6, 0.03, 4.4, C.pave, 0.75, G, 7.9); f.box(4.4, 0.03, 1.4, C.pave, 3.2, G, 9.2);
+    for (let i = 0; i < 7; i++) f.box(8.4, 0.04, 0.42, i % 2 ? C.deck : C.deck2, 0, G, -8.6 + i * 0.44);   // back deck
+    f.box(6.8, 0.12, 3.5, C.stone, -1.6, G, -10.15); f.box(6.1, 0.05, 2.8, C.pool, -1.6, G + 0.1, -10.15, 0.92);
+    for (const x of [3.2, 4.5]) { f.rbox(0.7, 0.24, 1.9, C.cream, x, G + 0.12, -10.0, 0.08); f.rbox(0.7, 0.12, 0.6, C.cream, x, G + 0.36, -10.7, 0.05).rotation.x = -0.5; f.box(0.6, 0.12, 1.7, C.walnut2, x, G, -10.0); }
+    f.cyl(0.03, 2.3, C.dark, 3.85, G, -11.1); f.cyl(1.35, 0.05, C.cream, 3.85, G + 2.3, -11.1);
+    f.part(-2.2, -7.2, 0, () => sofa(f, 2.6)); f.cyl(0.45, 0.3, C.stone, -2.2, G, -5.95 - 0.0 + 0);
+    // carport and cars
+    for (const x of [5.3, 10.5]) for (const z of [1.0, 7.2]) f.box(0.14, 2.5, 0.14, C.dark, x, G, z);
+    f.box(0.14, 0.14, 6.4, C.dark, 5.3, 2.5, 4.1); f.box(0.14, 0.14, 6.4, C.dark, 10.5, 2.5, 4.1);
+    for (let i = 0; i < 14; i++) f.box(5.5, 0.06, 0.14, C.walnut2, 7.9, 2.66, 1.1 + i * 0.47);
+    const car = (x, z, col) => f.part(x, z, 0, () => {
+      f.rbox(1.9, 0.6, 4.6, col, 0, 0.34, 0, 0.24);
+      f.rbox(1.7, 0.56, 2.5, C.screen, 0, 0.88, -0.25, 0.25);
+      f.rbox(1.56, 0.05, 1.9, col, 0, 1.42, -0.25, 0.02);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const w = f.cyl(0.36, 0.26, C.tyre, sx * 0.86, 0, sz * 1.45); w.rotation.z = Math.PI / 2; w.position.y = 0.38; const h = f.cyl(0.2, 0.27, C.steel, sx * 0.86, 0, sz * 1.45); h.rotation.z = Math.PI / 2; h.position.y = 0.38; }
+      f.box(0.5, 0.08, 0.04, C.glow, -0.6, 0.62, 2.3); f.box(0.5, 0.08, 0.04, C.glow, 0.6, 0.62, 2.3);
+    });
+    car(6.75, 4.2, C.pearl); car(9.25, 4.0, C.graphite);
+    // boundary wall, fades on the side facing the viewer
+    const bw = (side, w, d, x, z) => { f.side = side; f.box(w, 1.25, d, C.wall, x, 0, z); f.box(w + 0.06, 0.06, d + 0.06, C.dark, x, 1.25, z); f.side = ''; };
+    bw('N', 19, 0.2, 1.5, -12); bw('W', 0.2, 22, -8, -1); bw('E', 0.2, 22, 11, -1);
+    bw('S', 8.1, 0.2, -3.95, 10); bw('S', 4.8, 0.2, 3.8, 10); bw('S', 1.4, 0.2, 10.3, 10);
+    f.side = 'S'; f.box(1.3, 1.15, 0.06, C.walnut, 0.75, 0, 10); f.side = '';
+    // planting
+    const palm = (x, z, h = 4.4) => f.part(x, z, (x * 3 + z) % 3, () => {
+      f.cyl(0.15, h, C.trunk, 0, 0, 0);
+      for (let i = 0; i < 9; i++) {
+        const pv = new THREE.Group(); pv.position.y = h; pv.rotation.y = i * 0.7; f.cur.add(pv);
+        const prev = f.cur; f.cur = pv;
+        f.box(0.4, 0.03, 2.0, i % 2 ? C.green : C.green2, 0, -0.28, 1.0).rotation.x = 0.5 + (i % 3) * 0.12;
+        f.cur = prev;
+      }
+    });
+    const tree = (x, z, s = 1) => { f.cyl(0.12 * s, 1.5 * s, C.trunk, x, 0, z); f.sph(1.1 * s, C.bush, x, 2.3 * s, z); f.sph(0.8 * s, C.bush2, x + 0.6 * s, 2.9 * s, z - 0.3 * s); f.sph(0.75 * s, C.bush2, x - 0.6 * s, 2.7 * s, z + 0.4 * s); };
+    palm(-6.6, 8.2); palm(-6.4, -10.6, 5); palm(9.8, -10.6); palm(3.4, 7.2, 3.8);
+    tree(-6.3, -3.2); tree(9.6, -5.5, 0.9); tree(-6.2, 3.4, 0.8);
+    f.rbox(0.6, 0.9, 13, C.bush, -7.45, G, -0.5, 0.25); f.rbox(0.6, 0.9, 6.5, C.bush, 10.45, G, -7.5, 0.25); f.rbox(7, 0.7, 0.6, C.bush2, -3.8, G, 9.45, 0.25);
+    plant(f, -0.45, 6.5, 1.1); plant(f, 1.95, 6.5, 1.1); plant(f, -4.9, -7.0, 1.2); plant(f, 4.9, -7.0, 1.2);
+    for (const z of [6.6, 8.2, 9.6]) { f.cyl(0.04, 0.45, C.dark, 1.75, G, z); f.sph(0.08, C.glow, 1.75, G + 0.5, z); }
+    for (const x of [-5, -1.6, 1.8]) { f.cyl(0.04, 0.45, C.dark, x, G, -8.25); f.sph(0.08, C.glow, x, G + 0.5, -8.25); }
+    f.lamp(-1.6, 1.2, -10, 8); f.lamp(7.9, 2.2, 4.1, 8);
+  }
+  site.y = SITE_Y; site.g.position.y = SITE_Y; scene.add(site.g);
+
   const floors = [f0, f1, f2];
   const STEP = 3.5;
   floors.forEach((f, i) => { f.y = i * STEP; f.g.position.y = f.y; scene.add(f.g); });
 
+  const units = [f0, f1, f2, site];
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.ShadowMaterial({ opacity: 0.16 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.3; ground.receiveShadow = true;
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.45; ground.receiveShadow = true;
   scene.add(ground);
 
   // ---------- real textures and furniture models (loaded after first paint) ----------
-  const allMats = () => floors.flatMap((f) => f.mats);
+  const allMats = () => units.flatMap((f) => f.mats);
   const TL = new THREE.TextureLoader(); TL.setCrossOrigin('anonymous');
   const HF = 'https://wsrv.nl/?url=d8j0ntlcm91z4.cloudfront.net/user_3MKmUJX4cKt0iOI9EURo8lhouPq/';
   const photo = (file, rx, ry, kind, tint) => TL.load(HF + file + '&w=1024&output=webp&q=82', (t) => {
@@ -468,7 +530,7 @@ async function start() {
       });
       return c;
     };
-    for (const f of floors) for (const sl of f.slots) {
+    for (const f of units) for (const sl of f.slots) {
       const g = sl.group, put = [];
       if (sl.type === 'sofa' && sofaM) {
         const n = Math.max(1, Math.round(sl.w / 2.19)), pw = sl.w / n, sx = pw / 2.19;
@@ -497,7 +559,8 @@ async function start() {
   const caps = [...root.querySelectorAll('.cap')];
 
   function setGoal() {
-    if (sel < 0) { goal.r = Math.max(31, 32 / aspect); goal.el = 0.4; goal.ty = 4.5; }
+    if (sel < 0) { goal.r = Math.max(38, 40 / aspect); goal.el = 0.42; goal.ty = 3.8; }
+    else if (sel === 0) { goal.r = Math.max(33, 40 / aspect); goal.el = 0.82; goal.ty = 0.4; }
     else { goal.r = Math.max(21, 26 / aspect); goal.el = 0.8; goal.ty = 0.9; }
   }
   function select(i) {
@@ -532,7 +595,7 @@ async function start() {
     const r = el.getBoundingClientRect();
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera);
-    const hit = ray.intersectObjects(floors.filter((f) => f.g.visible).map((f) => f.g), true).find((h) => h.object.visible);
+    const hit = ray.intersectObjects(units.filter((f) => f.g.visible).map((f) => f.g), true).find((h) => h.object.visible);
     if (!hit) { if (sel >= 0) select(-1); return; }
     let o = hit.object;
     while (o && o.userData.floor === undefined) o = o.parent;
@@ -546,9 +609,9 @@ async function start() {
     const k = reduce ? 1 : 1 - Math.exp(-dt * 4.2), k2 = reduce ? 1 : 1 - Math.exp(-dt * 9);
     if (!dragging && !reduce) az += dt * (sel < 0 ? 0.15 : 0.06);
     const cx = Math.sin(az), cz = Math.cos(az);
-    floors.forEach((f, i) => {
-      const ty = sel < 0 ? i * STEP : (i === sel ? 0 : (i < sel ? -8 : 8));
-      const ta = sel < 0 || i === sel ? 1 : 0;
+    units.forEach((f, i) => {
+      const ty = f === site ? SITE_Y : (sel < 0 ? i * STEP : (i === sel ? 0 : (i < sel ? -8 : 8)));
+      const ta = f === site ? (sel <= 0 ? 1 : 0) : (sel < 0 || i === sel ? 1 : 0);
       f.y += (ty - f.y) * k; f.alpha += (ta - f.alpha) * k;
       f.g.position.y = f.y;
       f.g.visible = f.alpha > 0.02;
