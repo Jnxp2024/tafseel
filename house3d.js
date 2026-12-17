@@ -231,7 +231,7 @@ async function start() {
     const b = low ? 0.3 : 0.4;
     f.box(w - 0.1, 0.08, 0.85, C.dark, 0, 0, 0);
     f.rbox(w, b - 0.06, 0.95, seat, 0, 0.08, 0, 0.09);
-    f.rbox(w, low ? 0.4 : 0.52, 0.24, seat, 0, b - 0.02, -0.355, 0.1);
+    f.rbox(w, low ? 0.36 : 0.4, 0.26, seat, 0, b - 0.02, -0.345, 0.11);
     f.rbox(0.22, 0.3, 0.95, seat, -(w / 2 - 0.11), b - 0.02, 0, 0.09);
     f.rbox(0.22, 0.3, 0.95, seat, (w / 2 - 0.11), b - 0.02, 0, 0.09);
     const n = Math.max(1, Math.round((w - 0.44) / 0.85)), sw = (w - 0.48) / n;
@@ -259,20 +259,24 @@ async function start() {
     f.rbox(0.44, 0.5, 0.08, tok, 0, 0.46, -0.19, 0.04);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) f.box(0.04, 0.4, 0.04, C.walnut, sx * 0.17, 0, sz * 0.17);
   };
-  const plant = (f, x, z, s = 1) => {
-    f.cyl(0.21 * s, 0.42 * s, C.pot, x, 0, z);
-    f.sph(0.42 * s, C.green, x, 0.82 * s, z);
-    f.sph(0.3 * s, C.green2, x + 0.2 * s, 1.12 * s, z - 0.1 * s);
-    f.sph(0.26 * s, C.green, x - 0.2 * s, 1.08 * s, z + 0.14 * s);
-  };
+  const plant = (f, x, z, s = 1) => f.part(x, z, (x * 7 + z * 3) % 6.28, () => {
+    f.slots.push({ type: 'plant', group: f.cur, s });
+    f.cyl(0.21 * s, 0.42 * s, C.pot, 0, 0, 0);
+    f.sph(0.42 * s, C.green, 0, 0.82 * s, 0);
+    f.sph(0.3 * s, C.green2, 0.2 * s, 1.12 * s, -0.1 * s);
+  });
   const vase = (f, x, y, z, s = 2) => f.part(x, z, 0, () => {
     f.slots.push({ type: 'vase', group: f.cur, y, s });
     f.cyl(0.1, 0.24, C.ceramic, 0, y, 0); f.sph(0.18, C.green2, 0, y + 0.36, 0);
   });
   const pendant = (f, x, z, y = 1.75, r = 0.14) => { f.cyl(0.008, WH - y, C.dark, x, y, z); f.sph(r, C.glow, x, y, z); };
   const stairs = (f) => {
-    for (let i = 0; i < 8; i++) f.box(1.0, 0.16 * (i + 1), 0.3, C.walnut2, 3.3, 0, 3.05 - i * 0.3);
-    f.box(0.04, 0.9, 2.4, C.glass, 2.78, 0.2, 2.0, 0.25);
+    for (let i = 0; i < 8; i++) {
+      f.box(1.0, 0.07, 0.3, C.walnut2, 3.3, 0.16 * (i + 1) - 0.07, 3.05 - i * 0.3);
+      f.box(0.9, 0.012, 0.02, C.glow, 3.3, 0.16 * (i + 1) - 0.085, 3.18 - i * 0.3);
+    }
+    f.box(0.14, 0.1, 2.72, C.dark, 3.3, 0.52, 2.0).rotation.x = 0.49;
+    f.box(0.04, 1.0, 2.5, C.glass, 2.78, 0.25, 2.0, 0.25).rotation.x = 0.49;
   };
 
   // ---------- ground floor ----------
@@ -284,12 +288,14 @@ async function start() {
   outer(f0, 'E', [[-5.5, -4.5, 'w'], [-4.5, -2.6, 'g'], [-2.6, 5.5, 'w']]);
   curtains(f0, 'S', -3.5, -0.7); curtains(f0, 'N', -3.9, -0.4);
   onWall(f0, 'S', (put) => put(1.1, 2.08, 0.06, C.walnut, 0.75, 0, -0.02));
-  onWall(f0, 'N', (put) => { put(3.3, 0.7, 0.36, C.walnut, 2.15, 1.55, 0); put(3.3, 0.6, 0.02, C.stone, 2.15, 0.95, 0); });
+  onWall(f0, 'N', (put) => { put(3.3, 0.7, 0.36, C.walnut, 2.15, 1.55, 0); put(3.3, 0.6, 0.02, C.stone, 2.15, 0.95, 0); put(3.2, 0.02, 0.03, C.glow, 2.15, 1.53, 0.2); put(7.6, 0.03, 0.04, C.glow, 0, 2.62, 0); });
   onWall(f0, 'W', (put) => {
     put(3.0, 2.3, 0.06, C.walnut2, 2.7, 0, 0);
     for (let i = 0; i < 14; i++) put(0.05, 2.3, 0.04, C.walnut, 1.3 + i * 0.215, 0, 0.06);
     put(1.7, 0.95, 0.04, C.screen, 2.7, 0.85, 0.1);
-    put(1.2, 0.85, 0.04, C.dark, -2.6, 1.2, 0); put(1.08, 0.73, 0.02, C.art, -2.6, 1.26, 0.04);
+    put(0.03, 2.3, 0.03, C.glow, 1.17, 0, 0.05); put(0.03, 2.3, 0.03, C.glow, 4.23, 0, 0.05);
+    for (let i = 0; i < 3; i++) { put(0.62, 0.95, 0.04, C.dark, -3.3 + i * 0.72, 1.1, 0); put(0.54, 0.87, 0.02, C.art, -3.3 + i * 0.72, 1.14, 0.04); }
+    put(10.6, 0.03, 0.04, C.glow, 0, 2.62, 0);
   });
   wall(f0, T, 1.8, 2.3, 4.5); wall(f0, 0.8, T, 3.5, 3.6);                // guest washroom
   f0.rbox(0.4, 0.4, 0.55, C.ceramic, 3.4, 0, 4.85, 0.08); f0.rbox(0.4, 0.8, 0.16, C.ceramic, 3.4, 0, 5.18, 0.05);
@@ -300,7 +306,7 @@ async function start() {
   f0.box(2.4, 0.4, 0.42, C.walnut, -3.55, 0, 2.7).rotation.y = Math.PI / 2;
   f0.part(0.15, 2.7, -Math.PI / 2, () => sofa(f0, 2.7));
   f0.part(-1.7, 4.6, Math.PI, () => sofa(f0, 2.3));
-  f0.rbox(1.3, 0.3, 0.75, C.walnut, -1.7, 0.05, 2.7, 0.04); vase(f0, -1.45, 0.35, 2.6, 1.6); f0.box(0.4, 0.04, 0.28, C.sand, -2.0, 0.35, 2.8);
+  f0.cyl(0.5, 0.05, C.stone, -1.9, 0.33, 2.8); f0.cyl(0.2, 0.33, C.dark, -1.9, 0, 2.8); f0.cyl(0.33, 0.04, C.walnut, -1.25, 0.24, 2.4); f0.cyl(0.13, 0.24, C.dark, -1.25, 0, 2.4); vase(f0, -1.9, 0.38, 2.8, 1.6);
   f0.part(-1.9, 0.8, 0, () => sofa(f0, 1.05, C.olive));
   plant(f0, -3.4, 4.85); plant(f0, 0.5, 0.45, 0.8);
   f0.cyl(0.02, 1.5, C.brass, -3.4, 0, 0.9); f0.sph(0.16, C.glow, -3.4, 1.55, 0.9);
@@ -318,7 +324,9 @@ async function start() {
   f0.box(0.62, 0.9, 2.3, C.walnut, 3.5, 0, -3.55); f0.box(0.66, 0.05, 2.34, C.stone, 3.5, 0.9, -3.55);
   f0.box(0.82, 2.0, 0.7, C.steel, 0.1, 0, -4.95); f0.box(0.02, 1.2, 0.02, C.dark, 0.1, 0.5, -4.59);
   f0.box(2.1, 0.9, 0.95, C.walnut2, 1.45, 0, -2.5); f0.rbox(2.25, 0.06, 1.08, C.stone, 1.45, 0.9, -2.5, 0.02);
-  for (const dx of [-0.65, 0, 0.65]) { f0.cyl(0.03, 0.62, C.brass, 1.45 + dx, 0, -1.7); f0.cyl(0.2, 0.08, C.cream, 1.45 + dx, 0.62, -1.7); pendant(f0, 1.45 + dx, -2.5, 1.85, 0.1); }
+  for (const dx of [-0.65, 0, 0.65]) { f0.cyl(0.03, 0.62, C.brass, 1.45 + dx, 0, -1.7); f0.cyl(0.2, 0.08, C.cream, 1.45 + dx, 0.62, -1.7); }
+  f0.box(0.06, 0.96, 1.08, C.stone, 0.33, 0, -2.5); f0.box(0.06, 0.96, 1.08, C.stone, 2.57, 0, -2.5);
+  f0.box(1.7, 0.04, 0.05, C.glow, 1.45, 1.85, -2.5); f0.cyl(0.006, WH - 1.85, C.dark, 0.75, 1.85, -2.5); f0.cyl(0.006, WH - 1.85, C.dark, 2.15, 1.85, -2.5);
   f0.box(0.6, 0.02, 0.42, C.screen, 2.5, 0.955, -5.0); f0.cyl(0.12, 0.16, C.steel, 1.4, 0.955, -5.0);
   f0.lamp(-1.6, 2.1, 0.5); f0.lamp(1.2, 2.1, -2.6, 10);
 
@@ -330,7 +338,8 @@ async function start() {
   outer(f1, 'W', [[-5.5, -5.0, 'w'], [-5.0, -3.3, 'g'], [-3.3, 3.3, 'w'], [3.3, 5.0, 'g'], [5.0, 5.5, 'w']]);
   outer(f1, 'E', [[-5.5, 0.6, 'w'], [0.6, 2.8, 'g'], [2.8, 5.5, 'w']]);
   curtains(f1, 'W', -5.2, -3.1); curtains(f1, 'S', -2.9, -0.4); curtains(f1, 'S', 0.8, 3.4);
-  onWall(f1, 'N', (put) => { put(1.5, 0.7, 0.04, C.dark, -1.1, 1.5, 0); put(1.38, 0.58, 0.02, C.art, -1.1, 1.56, 0.04); });
+  onWall(f1, 'N', (put) => { put(1.5, 0.7, 0.04, C.dark, -1.1, 1.5, 0); put(1.38, 0.58, 0.02, C.art, -1.1, 1.56, 0.04); put(7.6, 0.03, 0.04, C.glow, 0, 2.62, 0); });
+  onWall(f1, 'W', (put) => put(10.6, 0.03, 0.04, C.glow, 0, 2.62, 0));
   stairs(f1);
   // master bedroom
   wall(f1, 3.3, T, -2.35, -0.2); wall(f1, 1.5, T, 3.25, -0.2);
@@ -378,6 +387,7 @@ async function start() {
   onWall(f2, 'N', (put) => {
     put(7.6, 2.4, 0.05, C.walnut2, 0, 0, 0);
     for (let i = 0; i < 5; i++) put(1.0, 1.5, 0.03, C.cream, -3.0 + i * 1.5, 0.75, 0.05);
+    put(7.6, 0.03, 0.04, C.glow, 0, 2.62, 0);
   });
   wall(f2, 1.4, T, -3.3, -0.5, WH); wall(f2, 1.4, T, 3.3, -0.5, WH);
   f2.box(5.2, 2.25, 0.05, C.glass, 0, 0, -0.5, 0.24); f2.box(5.2, WH - 2.25, T, C.wall, 0, 2.25, -0.5);
@@ -435,14 +445,14 @@ async function start() {
     try { ({ GLTFLoader } = await import('./vendor/GLTFLoader.js')); } catch (e) { return; }
     const L = new GLTFLoader();
     const load = (u) => new Promise((res) => L.load(u, (g) => res(g.scene), undefined, () => res(null)));
-    const [chairM, vaseM] = await Promise.all(['SheenChair', 'GlassVaseFlowers'].map((n) => load('./models/' + n + '.glb')));
+    const [chairM, vaseM, plantM] = await Promise.all(['SheenChair', 'GlassVaseFlowers', 'Plant'].map((n) => load('./models/' + n + '.glb')));
     const sofaM = null;
     const inst = (model, f, tok) => {
       const c = model.clone(true);
       c.traverse((o) => {
         if (!o.isMesh) return;
         const src = o.material, name = (src.name || '').toLowerCase();
-        if (name.includes('label')) { o.visible = false; return; }
+        if (name.includes('label') || name.includes('wings')) { o.visible = false; return; }
         const fabric = name.includes('fabric'), key = src.uuid + (fabric && tok ? tok.c : '');
         if (!f.mcache[key]) {
           const m = src.clone();
@@ -469,6 +479,9 @@ async function start() {
         const c = inst(chairM, f, sl.tok); c.scale.set(0.58, 1.2, 0.78); put.push(c);
       } else if (sl.type === 'vase' && vaseM) {
         const c = inst(vaseM, f, null); c.scale.setScalar(sl.s); c.position.set(-0.05 * sl.s, sl.y, 0); put.push(c);
+      }
+      else if (sl.type === 'plant' && plantM) {
+        const c = inst(plantM, f, null), k = sl.s * 2.1; c.scale.setScalar(k); c.position.set(0.046 * k, 0, 0.09 * k); put.push(c);
       }
       if (!put.length) continue;
       while (g.children.length) g.remove(g.children[0]);
