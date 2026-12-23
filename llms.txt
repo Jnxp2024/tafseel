@@ -85,3 +85,7 @@ The website is available in English, Arabic, Persian, Russian, Urdu and Hindi.
 ## Notes
 
 Product images on the website are design renders. Prices are quoted on request through WhatsApp.
+
+## 3D walkthrough of your unit
+
+Tafseel builds a customer's unit in 3D from the floor plan and a few photos and sends a video that walks through every room, so the layout, furniture and finishes can be seen and changed before anything is built. Available for homes, holiday rentals, offices and shops. An example video is on the homepage: https://tafseelinteriors.ae/#walk
