@@ -1,0 +1,29 @@
+name: Fetch site images
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/images.tsv"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download every image listed in tools/images.tsv
+        run: |
+          mkdir -p img
+          fail=0
+          while IFS=$'\t' read -r url path; do
+            [ -s "$path" ] && continue
+            curl -fsSL --retry 4 --retry-delay 2 -o "$path" "$url" || { echo "FAILED $path"; rm -f "$path"; fail=$((fail+1)); }
+          done < tools/images.tsv
+          ls img | wc -l; du -sh img; echo "failed: $fail"
+      - name: Commit the images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img
+          git diff --cached --quiet || git commit -m "Add site images to the repo"
+          git push
