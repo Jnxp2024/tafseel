@@ -244,7 +244,7 @@ CSS = """<style>
 .lp-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
 .lp-top nav{display:flex;gap:4px;font-size:14.5px}.lp-top nav a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink)}.lp-top nav a:hover{background:var(--shell)}
 .lp-hero{padding:clamp(40px,6vw,88px) 0 clamp(20px,3vw,40px)}
-.lp-hero .crumb{font-size:14px;color:var(--mute);margin-bottom:18px}.lp-hero .crumb a{color:inherit}
+.lp-hero .crumb{font-size:14px;color:var(--mute);margin-bottom:18px}.lp-hero .crumb a{color:inherit}.lp-hero .crumb span{margin-inline-start:.9em;padding-inline-start:.9em;border-inline-start:1px solid var(--line)}
 .lp-hero h1{font:600 clamp(34px,5vw,64px)/1.04 var(--display);letter-spacing:-.02em;max-width:18ch;margin:0 0 .4em}
 .lp-hero p{font-size:clamp(17px,1.4vw,20px);max-width:62ch;color:var(--mute);margin:0 0 28px}
 .lp-split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}.lp-split img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
@@ -256,6 +256,7 @@ CSS = """<style>
 .lp-more div{display:flex;flex-wrap:wrap;gap:8px}.lp-more a{padding:11px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}.lp-more a:hover{background:var(--shell)}
 @media (max-width:760px){.lp-top nav{display:none}.lp-facts{grid-template-columns:1fr 1fr}.lp-facts div:nth-child(3){border-inline-start:0;padding-inline-start:0}.lp-facts div{border-top:0}}
 </style>"""
+TODAY = datetime.date.today().isoformat(); NICE = datetime.date.today().strftime("%-d %B %Y")
 def page(slug, groups, name, title, h1, lead, faqs):
     url = f"{SITE}/{slug}/"
     items = "".join(group(g) for g in groups)
@@ -266,6 +267,7 @@ def page(slug, groups, name, title, h1, lead, faqs):
     wa = WA + html.escape("Hi Tafseel, I want a free design: " + name).replace(" ", "%20")
     ld = [{"@context": "https://schema.org", "@type": "Service", "name": name, "serviceType": name, "url": url, "description": lead, "areaServed": {"@type": "Country", "name": "United Arab Emirates"}, "provider": {"@type": "FurnitureStore", "name": "Tafseel", "url": SITE + "/", "telephone": "+971562422121", "address": {"@type": "PostalAddress", "addressLocality": "Sharjah", "addressCountry": "AE"}}, "image": SITE + img},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+          {"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": title, "description": lead, "inLanguage": "en", "dateModified": TODAY, "publisher": {"@type": "FurnitureStore", "name": "Tafseel", "url": SITE + "/"}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tafseel", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": name, "item": url}]}]
     e = html.escape
     return f"""<!doctype html>
@@ -291,7 +293,7 @@ def page(slug, groups, name, title, h1, lead, faqs):
 </div></header>
 <main>
 <section class="lp-hero"><div class="wrap">
-  <p class="crumb"><a href="/">Tafseel</a> / {e(name)}</p>
+  <p class="crumb"><a href="/">Tafseel</a> / {e(name)} <span>Updated {NICE}</span></p>
   <div class="lp-split"><div>
   <h1>{e(h1)}</h1>
   <p>{e(lead)}</p>
