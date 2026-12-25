@@ -15,7 +15,7 @@ PAGES = [
    ("Which fabrics can I choose?", "Bouclé, velvet, linen and leather are the most asked for. We bring samples so you can see and touch them before we start."),
    ("How long does a custom sofa take?", "Single pieces are quicker than a full home. A whole home is designed and built in 30 days.")]),
  ("majlis-design-uae", ["majlis"], "Majlis design",
-  "Majlis Sofa and Majlis Design in the UAE | Tafseel",
+  "Majlis Design and Majlis Sofa in Dubai and the UAE | Tafseel",
   "Majlis design and seating, built for your space.",
   "U-shape or L-shape seating, wall cladding, an Arabic coffee corner and an oud cabinet, designed as one room. We design the majlis free and build every part ourselves.",
   [("Do you design the whole majlis or only the seating?", "Both. We can make the seating alone, or design the full room with walls, ceiling, lighting and the coffee corner."),
@@ -29,7 +29,7 @@ PAGES = [
    ("Do you make walk-in wardrobes?", "Yes. We design the wardrobe around your room, with lighting, an island and a dressing table if you want them."),
    ("Is the design really free?", "Yes. We design your room at no charge. You pay only when you decide to build.")]),
  ("dining-room-furniture-uae", ["dining"], "Dining rooms",
-  "Dining Tables, Sideboards and Bar Counters in the UAE | Tafseel",
+  "Dining Table in Dubai and the UAE | Custom Tables, Sideboards, Bar Counters | Tafseel",
   "Dining rooms: tables, sideboards and bar counters.",
   "Round stone tables for four to ten, fluted sideboards and backlit bar counters, built to the size of your dining room in the finish you choose.",
   [("Can the table be made for more than ten seats?", "Yes. Tell us how many people you seat and the room size, and we size the table to it."),
@@ -43,7 +43,7 @@ PAGES = [
    ("Can you design the whole kids room?", "Yes. Bed, desk, wardrobe, reading corner and toy storage are designed together as one room."),
    ("What guarantee do you give?", "Two years on all our work, including repairs.")]),
  ("office-furniture-fit-out-uae", ["office"], "Offices",
-  "Office Furniture in Dubai, Sharjah and Ajman | Made to Order | Tafseel",
+  "Office Furniture in Dubai, Sharjah and Ajman | Office Fit-out | Tafseel",
   "Offices and study rooms, designed and built.",
   "Desks with shelf walls, bookcases with hidden doors, reading pods and meeting rooms. We fit out home offices, company offices and shops with our own team.",
   [("Do you fit out company offices and shops?", "Yes. Homes, offices, shops, hotels and yachts. We design the space and build the furniture for it."),
@@ -106,7 +106,7 @@ PAGES = [
    ("Can I take the design only?", "Yes. You can have us build it too, or take the design on its own."),
    ("Can I see my villa before it is built?", "Yes. We can build your unit in 3D and send you a video that walks through every room.")]),
  ("custom-furniture-dubai", ["living", "bedroom"], "Custom furniture in Dubai",
-  "Custom Furniture in Dubai | Made to Order, Delivered and Installed | Tafseel",
+  "Custom Furniture in Dubai | Bespoke, Made to Order and Installed | Tafseel",
   "Custom furniture in Dubai, made to order.",
   "Sofas, beds, wardrobes, dining tables and TV walls built to your measurements in our own factory, then delivered and installed at your home in Dubai by our own team.",
   [("Do you deliver and install in Dubai?", "Yes. Our own team delivers and installs across Dubai."),
@@ -134,7 +134,7 @@ PAGES = [
    ("Can you furnish a whole apartment?", "Yes. We design the whole home free and build every piece."),
    ("Do you beat other quotes?", "Yes. Send us a written quote for the same work and we beat it.")]),
  ("fit-out-company-dubai", ["office", "ceilings", "glass"], "Fit-out company",
-  "Interior Fit-out Company in Dubai and Sharjah | One Team, In-house | Tafseel",
+  "Fit-out Company in Dubai and Sharjah | Interior Fit-out Contractors | Tafseel",
   "Interior fit-out for offices, shops and homes.",
   "Ceilings, partitions, glass, flooring, doors and furniture done by one in-house team, so there is one contact and one guarantee for the whole fit-out.",
   [("What does your fit-out include?", "Ceilings, walls, glass partitions, flooring, doors, lighting and all the furniture."),
@@ -154,7 +154,52 @@ PAGES = [
   [("Do you measure the windows?", "Yes. We measure on site so the curtains fit exactly."),
    ("Do you make blackout curtains?", "Yes. Blackout, sheer, or both together on a double track."),
    ("Do you fit the tracks as well?", "Yes. Tracks and curtains are fitted by our own team.")]),
+ ("interior-design-company-dubai", ["rooms"], "Interior design company in Dubai",
+  "Interior Design Company in Dubai | Free Design, Built by One Team | Tafseel",
+  "An interior design company in Dubai that also builds it.",
+  "We design your apartment, villa or office free, then make the furniture, ceilings, floors and doors in our own factory and install them with our own team.",
+  [("How much do you charge for interior design in Dubai?", "The design is free. You pay only when you decide to build with us."),
+   ("Do you design apartments as well as villas?", "Yes. Studios, apartments, villas, offices and shops."),
+   ("Can I see the design before I pay?", "Yes. We can build your unit in 3D and send a video that walks through every room.")]),
+ ("interior-design-company-abu-dhabi", ["rooms"], "Interior design company in Abu Dhabi",
+  "Interior Design Company in Abu Dhabi | Design and Build | Tafseel",
+  "Interior design in Abu Dhabi, designed and built by one team.",
+  "Whole homes and single rooms designed free, built in our own factory and installed in Abu Dhabi by our own people, with two years of cover on the work.",
+  [("Do you work in Abu Dhabi?", "Yes. We design, deliver and install in Abu Dhabi and across all seven emirates."),
+   ("How long does a full home take?", "30 days to design and build."),
+   ("Is the design free in Abu Dhabi too?", "Yes. The design is free wherever you are in the UAE.")]),
+ ("kitchen-cabinets-dubai", ["kitchenbath"], "Kitchen cabinets in Dubai and Sharjah",
+  "Kitchen Cabinets in Dubai and Sharjah | Made to Measure | Tafseel",
+  "Kitchen cabinets, made to measure.",
+  "Wall and base cabinets, tall pantry units, islands and worktops built to the size of your kitchen in our factory in Sharjah, then fitted by our own team in Dubai, Sharjah and across the UAE.",
+  [("Can I replace only the cabinets and keep my appliances?", "Yes. Send us the appliance sizes and we build the cabinets around them."),
+   ("Which finishes can I choose?", "Wood, matt and gloss finishes in the colour you want. We show you samples before we build."),
+   ("How do I get a price for kitchen cabinets?", "Message us the kitchen size or a photo. The design is free and the price comes with it.")]),
+ ("custom-wardrobes-dubai", ["bedroom"], "Custom wardrobes",
+  "Custom Wardrobe in Dubai and the UAE | Built-in Wardrobes Made to Size | Tafseel",
+  "Custom wardrobes, built wall to wall.",
+  "Built-in wardrobes made to the exact width and height of your wall, with the shelves, drawers, hanging space and lighting you ask for.",
+  [("Can the wardrobe go up to the ceiling?", "Yes. We measure on site and build it floor to ceiling with no gap."),
+   ("Sliding doors or hinged doors?", "Either. Tell us how much space is in front of the wardrobe and we advise which works."),
+   ("Can I plan the inside myself?", "Yes. You choose how many shelves, drawers and rails, and where they go.")]),
+ ("tv-unit-dubai", ["living"], "TV units and TV walls",
+  "TV Unit in Dubai and the UAE | Custom TV Walls and Media Units | Tafseel",
+  "TV units and TV walls, made for your wall.",
+  "Floating TV units, full media walls with cladding, shelves and hidden lighting, built to the width of your wall and the size of your screen.",
+  [("Can you hide the cables?", "Yes. The wall is built with cable routes, so nothing shows."),
+   ("Can the TV wall match my sofa and tables?", "Yes. We make all of it, so the wood, colour and finish match."),
+   ("Do you install the unit?", "Yes. Our own team delivers and installs it.")]),
+ ("pergola-dubai", ["stairs", "outdoor"], "Pergolas",
+  "Pergola in Dubai and the UAE | Louvered Roof, Any Size | Tafseel",
+  "Pergolas, built to the size of your garden.",
+  "Pergolas with louvered roofs for gardens, terraces and rooftops, made to your measurements and installed by our own team, with outdoor seating to go under them.",
+  [("Can the roof open and close?", "Yes. A louvered roof lets you open it for air and close it for shade."),
+   ("Can you fit a pergola on a terrace or roof?", "Yes. Send us photos and the size, and we design it for that spot."),
+   ("Do you make the seating as well?", "Yes. Daybeds, sofas and tables are made to fit under the pergola.")]),
 ]
+PICK = {"villa-interior-design-dubai": 1, "interior-design-company-dubai": 2, "interior-design-company-abu-dhabi": 3, "tv-unit-dubai": 1, "custom-wardrobes-dubai": 1}
+# catalogue items left off a page because they are off its topic
+DROP = {"pergola-dubai": ["Floating staircase", "Pet house", "Cat tower"], "tv-unit-dubai": ["Curved bouclé sofa", "Deep modular corner sofa", "Circle conversation sofa", "Barrel accent chair", "Hanging pod chair"], "custom-wardrobes-dubai": ["Channel-tufted bed", "Round bed", "Floating LED bed", "Fold-away wall bed"], "kitchen-cabinets-dubai": ["Floating bathroom vanity"]}
 src = (ROOT / "index.html").read_text()
 styles = "".join(re.findall(r"<style.*?</style>", src[:src.index('<script id="tr">')], re.S))
 fonts = "\n".join(re.findall(r'<link[^>]+(?:fonts\.g|favicon)[^>]*>', src))
@@ -186,7 +231,10 @@ CSS = """<style>
 def page(slug, groups, name, title, h1, lead, faqs):
     url = f"{SITE}/{slug}/"
     items = "".join(group(g) for g in groups)
-    imgs = re.findall(r'<img src="(/img/[^"]+)"', items); img = imgs[1 if slug == "villa-interior-design-dubai" and len(imgs) > 1 else 0]
+    for t in DROP.get(slug, []):
+        items, n = re.subn(r'\s*<a class="item"(?:(?!</a>).)*?<h3>%s</h3>.*?</a>' % re.escape(t), "", items, flags=re.S); assert n == 1, (slug, t)
+    if slug in DROP: items = re.sub(r" <small>\d+ designs?</small>", "", items)
+    imgs = re.findall(r'<img src="(/img/[^"]+)"', items); img = imgs[min(PICK.get(slug, 0), len(imgs) - 1)]
     wa = WA + html.escape("Hi Tafseel, I want a free design: " + name).replace(" ", "%20")
     ld = [{"@context": "https://schema.org", "@type": "Service", "name": name, "serviceType": name, "url": url, "description": lead, "areaServed": {"@type": "Country", "name": "United Arab Emirates"}, "provider": {"@type": "FurnitureStore", "name": "Tafseel", "url": SITE + "/", "telephone": "+971562422121", "address": {"@type": "PostalAddress", "addressLocality": "Sharjah", "addressCountry": "AE"}}, "image": SITE + img},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
