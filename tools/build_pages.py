@@ -196,10 +196,38 @@ PAGES = [
   [("Can the roof open and close?", "Yes. A louvered roof lets you open it for air and close it for shade."),
    ("Can you fit a pergola on a terrace or roof?", "Yes. Send us photos and the size, and we design it for that spot."),
    ("Do you make the seating as well?", "Yes. Daybeds, sofas and tables are made to fit under the pergola.")]),
+ ("ikea-kitchen-alternative-uae", ["kitchenbath"], "IKEA kitchen or custom kitchen",
+  "IKEA Kitchen Alternative in the UAE | Custom Kitchens Made to Measure | Tafseel",
+  "Thinking about an IKEA kitchen? Compare it with one made to measure.",
+  "IKEA kitchens come in set cabinet sizes that you plan around your room. We build every cabinet to the exact size of your kitchen in our own factory, then fit it with our own team.",
+  [("What is the difference between an IKEA kitchen and a custom kitchen?", "A ready-made kitchen uses cabinets in set sizes, so gaps are closed with filler panels. A custom kitchen is built to your walls, ceiling and appliances, so nothing is filled in."),
+   ("Is a custom kitchen much more expensive?", "It depends on the size and finish. Send us your kitchen size or your IKEA plan and we will price the same layout made to measure. The design is free."),
+   ("Are you connected to IKEA?", "No. Tafseel is an independent factory in Sharjah. We make our own kitchens and do not sell or install IKEA products.")]),
+ ("ikea-wardrobe-alternative-uae", ["bedroom"], "IKEA wardrobe or built-in wardrobe",
+  "IKEA PAX Wardrobe Alternative in the UAE | Built-in Wardrobes | Tafseel",
+  "Looking at an IKEA wardrobe? See what a built-in one gives you.",
+  "IKEA wardrobes such as PAX come in set widths and heights. We build the wardrobe to your wall, corner to corner and floor to ceiling, with the inside planned your way.",
+  [("Why choose a built-in wardrobe over a ready-made one?", "It uses the whole wall. There is no gap at the side or the top, and odd corners, beams and sloped ceilings are built around."),
+   ("Can you match a wardrobe design I saw at IKEA?", "Send us a photo of the look you like and the size of your wall. We design our own version to fit your room."),
+   ("Are you connected to IKEA?", "No. Tafseel is an independent factory in Sharjah. We make our own wardrobes and do not sell or install IKEA products.")]),
+ ("custom-sofa-vs-ready-made-uae", ["living"], "Ready-made sofa or custom sofa",
+  "IKEA or Home Centre Sofa? Compare a Custom Sofa in the UAE | Tafseel",
+  "Before you buy a ready-made sofa, see it made to your size.",
+  "Sofas from stores such as IKEA, Home Centre, Pan Emirates and Danube Home come in the sizes and fabrics on the shop floor. We build yours to the length of your wall, in the fabric and firmness you choose.",
+  [("When is a ready-made sofa the better choice?", "When a standard size fits your room and you need it this week. A store sofa is quick to buy and take home."),
+   ("When is a custom sofa the better choice?", "When the room needs an exact length, a corner on a certain side, a deeper seat or a fabric the stores do not carry."),
+   ("Are you connected to these stores?", "No. Tafseel is an independent factory in Sharjah. We make our own furniture and are not linked to any of the stores named here.")]),
+ ("ready-made-vs-custom-furniture-uae", ["living", "bedroom", "dining"], "Store furniture or made to order",
+  "Home Centre, Pan Emirates or Made to Order? Custom Furniture UAE | Tafseel",
+  "Store furniture or made to order: how to choose in the UAE.",
+  "Stores such as Home Centre, Pan Emirates, Danube Home, Home Box, 2XL, Royal Furniture, Marina Home and The One sell furniture in set sizes you can take home quickly. We make each piece to your room, direct from our factory.",
+  [("What do I gain by ordering made-to-order furniture?", "The piece fits your room exactly, you choose the material and colour, and every piece in the room matches because one team makes them all."),
+   ("What do I give up?", "Time. A store piece can come home the same day. A made-to-order piece has to be built, and a whole home takes 30 days to design and build."),
+   ("Are you connected to these stores?", "No. Tafseel is an independent factory in Sharjah. We make our own furniture and are not linked to any of the stores named here.")]),
 ]
-PICK = {"villa-interior-design-dubai": 1, "interior-design-company-dubai": 2, "interior-design-company-abu-dhabi": 3, "tv-unit-dubai": 1, "custom-wardrobes-dubai": 1}
+PICK = {"villa-interior-design-dubai": 1, "interior-design-company-dubai": 2, "interior-design-company-abu-dhabi": 3, "tv-unit-dubai": 1, "custom-wardrobes-dubai": 1, "ikea-wardrobe-alternative-uae": 1, "custom-sofa-vs-ready-made-uae": 1, "ready-made-vs-custom-furniture-uae": 2}
 # catalogue items left off a page because they are off its topic
-DROP = {"pergola-dubai": ["Floating staircase", "Pet house", "Cat tower"], "tv-unit-dubai": ["Curved bouclé sofa", "Deep modular corner sofa", "Circle conversation sofa", "Barrel accent chair", "Hanging pod chair"], "custom-wardrobes-dubai": ["Channel-tufted bed", "Round bed", "Floating LED bed", "Fold-away wall bed"], "kitchen-cabinets-dubai": ["Floating bathroom vanity"]}
+DROP = {"pergola-dubai": ["Floating staircase", "Pet house", "Cat tower"], "tv-unit-dubai": ["Curved bouclé sofa", "Deep modular corner sofa", "Circle conversation sofa", "Barrel accent chair", "Hanging pod chair"], "custom-wardrobes-dubai": ["Channel-tufted bed", "Round bed", "Floating LED bed", "Fold-away wall bed"], "kitchen-cabinets-dubai": ["Floating bathroom vanity"], "ikea-kitchen-alternative-uae": ["Floating bathroom vanity"], "ikea-wardrobe-alternative-uae": ["Channel-tufted bed", "Round bed", "Floating LED bed", "Fold-away wall bed"]}
 src = (ROOT / "index.html").read_text()
 styles = "".join(re.findall(r"<style.*?</style>", src[:src.index('<script id="tr">')], re.S))
 fonts = "\n".join(re.findall(r'<link[^>]+(?:fonts\.g|favicon)[^>]*>', src))
