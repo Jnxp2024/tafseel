@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Builds one landing page per search topic from the catalogue in index.html.
+Run after tools/build_langs.py:  python3 tools/build_pages.py"""
+import html, json, pathlib, re, datetime
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "https://tafseelinteriors.ae"
+WA = "https://wa.me/971562422121?text="
+# slug, catalogue groups, short name, title, h1, lead, [(question, answer)]
+PAGES = [
+ ("custom-sofas-uae", ["living"], "Custom sofas",
+  "Custom Sofas in the UAE | Made to Your Size | Tafseel",
+  "Custom sofas, made to your room size.",
+  "Curved, corner, modular or circle: we build the sofa to the exact length your room takes, in the fabric you choose. Made in our own factory in Sharjah and delivered across the UAE.",
+  [("Can you copy a sofa I saw somewhere else?", "Yes. Send us a photo and your room size. We draw it to fit, you choose the fabric, and we build it in our factory."),
+   ("Which fabrics can I choose?", "Bouclé, velvet, linen and leather are the most asked for. We bring samples so you can see and touch them before we start."),
+   ("How long does a custom sofa take?", "Single pieces are quicker than a full home. A whole home is designed and built in 30 days.")]),
+ ("majlis-design-uae", ["majlis"], "Majlis design",
+  "Majlis Design and Majlis Seating in the UAE | Tafseel",
+  "Majlis design and seating, built for your space.",
+  "U-shape or L-shape seating, wall cladding, an Arabic coffee corner and an oud cabinet, designed as one room. We design the majlis free and build every part ourselves.",
+  [("Do you design the whole majlis or only the seating?", "Both. We can make the seating alone, or design the full room with walls, ceiling, lighting and the coffee corner."),
+   ("Can the seating be made to the exact wall length?", "Yes. Every set is built to your measurements, so it fits wall to wall with no gaps."),
+   ("Do you work outside Sharjah?", "Yes. We deliver and install across all seven emirates, and ship worldwide.")]),
+ ("bedroom-design-uae", ["bedroom"], "Bedrooms",
+  "Bedroom Design, Custom Beds and Walk-in Wardrobes in the UAE | Tafseel",
+  "Bedrooms: custom beds, wardrobes and dressing tables.",
+  "Tufted, round, floating or fold-away beds, walk-in wardrobes and dressing tables, all built to your room. One team designs the bedroom and makes every piece in it.",
+  [("Can you build a bed in a custom size?", "Yes. Queen, king or any size you need, with the headboard height and fabric you choose."),
+   ("Do you make walk-in wardrobes?", "Yes. We design the wardrobe around your room, with lighting, an island and a dressing table if you want them."),
+   ("Is the design really free?", "Yes. We design your room at no charge. You pay only when you decide to build.")]),
+ ("dining-room-furniture-uae", ["dining"], "Dining rooms",
+  "Dining Tables, Sideboards and Bar Counters in the UAE | Tafseel",
+  "Dining rooms: tables, sideboards and bar counters.",
+  "Round stone tables for four to ten, fluted sideboards and backlit bar counters, built to the size of your dining room in the finish you choose.",
+  [("Can the table be made for more than ten seats?", "Yes. Tell us how many people you seat and the room size, and we size the table to it."),
+   ("Which table tops do you make?", "Stone, stone-look and wood tops. We show you samples before we build."),
+   ("Do you also make the chairs?", "Yes. Chairs are made to match the table, in your fabric.")]),
+ ("kids-room-furniture-uae", ["kids"], "Kids rooms",
+  "Kids Room Furniture and Custom Kids Beds in the UAE | Tafseel",
+  "Kids rooms: house beds, loft beds and study desks.",
+  "House beds, race car beds, playhouse loft beds with a slide, tree bookshelves and study desks. Built to your child's room, in any colour.",
+  [("Are the beds made to a custom size?", "Yes. Single, bunk or loft, sized to the room and to your child's age."),
+   ("Can you design the whole kids room?", "Yes. Bed, desk, wardrobe, reading corner and toy storage are designed together as one room."),
+   ("What guarantee do you give?", "Two years on all our work, including repairs.")]),
+ ("office-furniture-fit-out-uae", ["office"], "Offices",
+  "Office Furniture and Office Fit-out in the UAE | Tafseel",
+  "Offices and study rooms, designed and built.",
+  "Desks with shelf walls, bookcases with hidden doors, reading pods and meeting rooms. We fit out home offices, company offices and shops with our own team.",
+  [("Do you fit out company offices and shops?", "Yes. Homes, offices, shops, hotels and yachts. We design the space and build the furniture for it."),
+   ("Can you make a meeting room table to size?", "Yes. Conference tables, credenzas and screen walls are built to the room."),
+   ("Who does the installation?", "Our own team. No third party is involved at any stage.")]),
+ ("custom-kitchens-bathroom-vanities-uae", ["kitchenbath"], "Kitchens and bathrooms",
+  "Custom Kitchens and Bathroom Vanities in the UAE | Tafseel",
+  "Fitted kitchens and bathroom vanities.",
+  "Kitchen cabinets, worktops and islands, floating vanities with lit mirrors and laundry cabinet walls, built around your appliances and your space.",
+  [("Do you supply the worktop as well?", "Yes. Cabinets, worktops and the backsplash are made and fitted by us."),
+   ("Can the kitchen be built around my existing appliances?", "Yes. Send us the appliance sizes and we design the cabinets around them."),
+   ("Do you remove the old kitchen?", "Ask us when you message. We plan the removal and the new fitting together.")]),
+ ("flooring-uae", ["floors"], "Flooring",
+  "Wood, Marble and Outdoor Flooring in the UAE | Tafseel",
+  "Flooring: wood, marble, rugs and decking.",
+  "Herringbone wood, marble with inlay borders, custom rugs and outdoor decking. We supply the floor and lay it ourselves.",
+  [("Do you supply and install?", "Yes. We supply the material and our own team lays it."),
+   ("Can you make a rug in a custom size?", "Yes. Any size, pattern and colour."),
+   ("Do you do flooring on its own, without furniture?", "Yes. You can order flooring alone or as part of a full design.")]),
+ ("glass-partitions-shower-glass-uae", ["glass"], "Glass work",
+  "Glass Partitions, Shower Glass and Mirror Walls in the UAE | Tafseel",
+  "Glass partitions, shower glass and mirror walls.",
+  "Framed or frameless partition walls, shower glass cut to size, glass stair railings and mirror walls in clear, bronze or grey.",
+  [("Is the glass cut to my measurements?", "Yes. Every panel is measured on site and cut to size."),
+   ("Do you make frameless shower glass?", "Yes. Frameless or framed, with the fittings you choose."),
+   ("Can you add glass to a staircase?", "Yes. Glass railings are made with a wood or steel handrail.")]),
+ ("custom-doors-uae", ["doors"], "Doors and curtains",
+  "Custom Doors, Pivot Doors and Curtains in the UAE | Tafseel",
+  "Doors and curtains, made to measure.",
+  "Solid wood pivot entrance doors at any height, hidden flush doors that disappear into wall panels, sliding glass doors, and curtains made and fitted to size.",
+  [("Can you make a door taller than standard?", "Yes. Pivot doors are made in solid wood at any height."),
+   ("What is a hidden flush door?", "A door finished like the wall panels around it, so it reads as part of the wall when closed."),
+   ("Do you make and hang the curtains?", "Yes. Curtains and sheers are made to measure and fitted by our team.")]),
+ ("gypsum-ceilings-wall-cladding-uae", ["ceilings", "stairs"], "Ceilings, walls and stairs",
+  "Gypsum Ceilings, Marble Walls and Staircases in the UAE | Tafseel",
+  "Ceilings, feature walls and staircases.",
+  "Cove-lit gypsum ceilings, wood slat ceilings, bookmatched marble feature walls, custom chandeliers and floating stairs with lit treads.",
+  [("Do you do the lighting in the ceiling?", "Yes. Hidden LED and linear lights are planned with the ceiling design."),
+   ("Can you clad one wall only?", "Yes. A single feature wall or the whole room."),
+   ("Do you build staircases?", "Yes. Floating stairs with wood treads and lighting.")]),
+ ("outdoor-furniture-pergolas-uae", ["outdoor", "decor"], "Outdoor and decor",
+  "Outdoor Furniture, Pergolas and Decor Pieces in the UAE | Tafseel",
+  "Outdoor furniture, pergolas and decor pieces.",
+  "Garden daybeds with a canopy, pergolas with louvered roofs in any size, chess tables, sculptures, console tables, pet houses and cat towers.",
+  [("Can the pergola be made to the size of my garden?", "Yes. Any size, with a louvered roof."),
+   ("Are the outdoor pieces made for UAE weather?", "Tell us where the piece will stand and we choose materials and finishes for that spot."),
+   ("Do you make pieces for pets?", "Yes. Pet houses sized to your pet, and cat towers with platforms and pods to order.")]),
+ ("interior-design-sharjah", ["rooms"], "Interior design in Sharjah",
+  "Interior Design in Sharjah | Free Design, Built in 30 Days | Tafseel",
+  "Interior design in Sharjah, with our own factory.",
+  "We design your whole home or one room free, then build everything in it ourselves in 30 days. Our factory is in Sharjah, so nothing goes to a third party.",
+  [("How much does the design cost?", "Nothing. The design is free. You pay only when you decide to build."),
+   ("How long does a full home take?", "30 days to design and build."),
+   ("What if I already have a quote from someone else?", "Send us the written quote. We beat any written quote for the same work.")]),
+ ("villa-interior-design-dubai", ["rooms"], "Villa interior design in Dubai",
+  "Villa Interior Design in Dubai | Design and Build in One Team | Tafseel",
+  "Villa interior design in Dubai, designed and built by one team.",
+  "Every room, floor and wall planned before anything is built, then made in our own factory and installed by our own people. Two years of cover on all the work.",
+  [("Do you work in Dubai?", "Yes. We design, deliver and install across Dubai and all seven emirates."),
+   ("Can I take the design only?", "Yes. You can have us build it too, or take the design on its own."),
+   ("Can I see my villa before it is built?", "Yes. We can build your unit in 3D and send you a video that walks through every room.")]),
+]
+src = (ROOT / "index.html").read_text()
+styles = "".join(re.findall(r"<style.*?</style>", src[:src.index('<script id="tr">')], re.S))
+fonts = "\n".join(re.findall(r'<link[^>]+(?:fonts\.g|favicon)[^>]*>', src))
+sc = src[src.index('id="showcase"'):]
+sc = sc[:sc.index("</section>")]
+def group(gid):
+    m = re.search(r'<div class="grp[^"]*" id="%s"' % gid, sc)
+    start = m.start(); nxt = sc.find('<div class="grp', start + 10)
+    blk = sc[start:nxt if nxt > 0 else len(sc)]
+    return re.sub(r'<button type="button" class="btn showmore".*?</button>', "", blk, flags=re.S).replace('class="grp more', 'class="grp')
+links = "".join(f'<a href="/{p[0]}/">{p[2]}</a>' for p in PAGES)
+CSS = """<style>
+.lp-top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.lp-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.lp-top nav{display:flex;gap:4px;font-size:14.5px}.lp-top nav a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink)}.lp-top nav a:hover{background:var(--shell)}
+.lp-hero{padding:clamp(40px,6vw,88px) 0 clamp(20px,3vw,40px)}
+.lp-hero .crumb{font-size:14px;color:var(--mute);margin-bottom:18px}.lp-hero .crumb a{color:inherit}
+.lp-hero h1{font:600 clamp(34px,5vw,64px)/1.04 var(--display);letter-spacing:-.02em;max-width:18ch;margin:0 0 .4em}
+.lp-hero p{font-size:clamp(17px,1.4vw,20px);max-width:62ch;color:var(--mute);margin:0 0 28px}
+.lp-split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}.lp-split img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+@media (max-width:860px){.lp-split{grid-template-columns:1fr}}
+.lp-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:clamp(28px,4vw,48px) 0}
+.lp-facts div{padding:22px 18px;border-inline-start:1px solid var(--line)}.lp-facts div:first-child{border:0;padding-inline-start:0}
+.lp-facts b{display:block;font:600 clamp(26px,2.6vw,38px)/1 var(--display);color:var(--walnut)}.lp-facts span{font-size:14.5px;color:var(--mute)}
+.lp-more{padding:clamp(32px,5vw,64px) 0}.lp-more h2{font:600 clamp(22px,2.2vw,30px)/1.15 var(--display);margin:0 0 18px}
+.lp-more div{display:flex;flex-wrap:wrap;gap:8px}.lp-more a{padding:11px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}.lp-more a:hover{background:var(--shell)}
+@media (max-width:760px){.lp-top nav{display:none}.lp-facts{grid-template-columns:1fr 1fr}.lp-facts div:nth-child(3){border-inline-start:0;padding-inline-start:0}.lp-facts div{border-top:0}}
+</style>"""
+def page(slug, groups, name, title, h1, lead, faqs):
+    url = f"{SITE}/{slug}/"
+    items = "".join(group(g) for g in groups)
+    imgs = re.findall(r'<img src="(/img/[^"]+)"', items); img = imgs[1 if slug == "villa-interior-design-dubai" and len(imgs) > 1 else 0]
+    wa = WA + html.escape("Hi Tafseel, I want a free design: " + name).replace(" ", "%20")
+    ld = [{"@context": "https://schema.org", "@type": "Service", "name": name, "serviceType": name, "url": url, "description": lead, "areaServed": {"@type": "Country", "name": "United Arab Emirates"}, "provider": {"@type": "FurnitureStore", "name": "Tafseel", "url": SITE + "/", "telephone": "+971562422121", "address": {"@type": "PostalAddress", "addressLocality": "Sharjah", "addressCountry": "AE"}}, "image": SITE + img},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tafseel", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": name, "item": url}]}]
+    e = html.escape
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(lead[:158])}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tafseel"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(lead[:158])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{img}">
+<meta name="twitter:card" content="summary_large_image">
+{fonts}
+{styles}
+{CSS}
+{"".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in ld)}
+</head>
+<body>
+<header class="lp-top"><div class="wrap">
+  <a class="brand" href="/" aria-label="Tafseel home"><b lang="ar">تفصيل</b><i>Tafseel</i></a>
+  <nav aria-label="Site"><a href="/#rooms">Full rooms</a><a href="/#showcase">Catalogue</a><a href="/#walk">3D walkthrough</a><a href="/#faq">FAQ</a></nav>
+  <a class="btn" href="{wa}">WhatsApp us</a>
+</div></header>
+<main>
+<section class="lp-hero"><div class="wrap">
+  <p class="crumb"><a href="/">Tafseel</a> / {e(name)}</p>
+  <div class="lp-split"><div>
+  <h1>{e(h1)}</h1>
+  <p>{e(lead)}</p>
+  <a class="btn" href="{wa}">Book your free design</a>
+  </div><img src="{img}" alt="{e(name)} by Tafseel" width="800" height="600" fetchpriority="high"></div>
+  <div class="lp-facts"><div><b>0 AED</b><span>Free design</span></div><div><b>30 days</b><span>Designed and built</span></div><div><b>1 team</b><span>All in-house, no third party</span></div><div><b>2 years</b><span>Guarantee on all our work</span></div></div>
+</div></section>
+<section class="wrap show">{items}</section>
+<section class="wrap faq"><h2>{e(name)}: common questions</h2>
+{"".join(f'<details class="qa"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)}
+</section>
+<section class="wrap lp-more"><h2>More from Tafseel</h2><div>{"".join(f'<a href="/{p[0]}/">{p[2]}</a>' for p in PAGES if p[0] != slug)}</div></section>
+</main>
+<footer class="end"><div class="wrap">
+  <h2>Your free design starts with <em>one message.</em></h2>
+  <a class="btn" href="{wa}">Chat on WhatsApp</a>
+  <small><a href="tel:+971562422121">+971 56 242 2121</a> · Sharjah, United Arab Emirates</small>
+</div></footer>
+<a class="btn float" href="{wa}" aria-label="Chat on WhatsApp">WhatsApp</a>
+</body></html>
+"""
+for p in PAGES:
+    d = ROOT / p[0]; d.mkdir(exist_ok=True); (d / "index.html").write_text(page(*p))
+# home page: links to every topic page (kept between markers so re-runs replace it)
+block = f'<!--topics--><nav class="wrap lp-more" aria-label="Popular"><h2>Popular</h2><div>{links}</div></nav><!--/topics-->'
+home_css = "<style>.lp-more{padding:clamp(32px,5vw,64px) 0}.lp-more h2{font:600 clamp(22px,2.2vw,30px)/1.15 var(--display);margin:0 0 18px}.lp-more div{display:flex;flex-wrap:wrap;gap:8px}.lp-more a{padding:11px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}.lp-more a:hover{background:var(--shell)}</style>"
+for f in [ROOT / "index.html"] + [ROOT / l / "index.html" for l in ("ar", "fa", "ru", "ur", "hi")]:
+    s = f.read_text()
+    if "<!--topics-->" in s: s = re.sub(r"<!--topics-->.*?<!--/topics-->", block, s, flags=re.S)
+    else: s = s.replace('<footer class="end">', home_css + block + '\n<footer class="end">', 1)
+    f.write_text(s)
+sm = (ROOT / "sitemap.xml").read_text()
+sm = re.sub(r"  <url><loc>[^<]+</loc><lastmod>[^<]+</lastmod></url>\n", "", sm)
+today = datetime.date.today().isoformat()
+sm = sm.replace("</urlset>", "".join(f"  <url><loc>{SITE}/{p[0]}/</loc><lastmod>{today}</lastmod></url>\n" for p in PAGES) + "</urlset>")
+(ROOT / "sitemap.xml").write_text(sm)
+print(len(PAGES), "pages built")
