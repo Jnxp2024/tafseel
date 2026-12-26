@@ -281,6 +281,7 @@ def page(slug, groups, name, title, h1, lead, faqs):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Tafseel"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(lead[:158])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{img}">
 <meta name="twitter:card" content="summary_large_image">
 {fonts}
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 {styles}
 {CSS}
 {"".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in ld)}
