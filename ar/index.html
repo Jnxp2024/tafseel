@@ -51,8 +51,8 @@ body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body)}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--walnut);outline-offset:3px}
 .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;padding:15px 24px;border-radius:999px;transition:background .25s,transform .25s}
-.btn:hover{background:var(--walnut);transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;padding:15px 24px;border-radius:999px;transition:background .25s}
+.btn:hover{background:var(--walnut)}
 .btn:active,.chips button:active,.h3d .tabs button:active,.opts label:active{transform:scale(.95)}
 .chips button,.h3d .tabs button,.opts label{transition:transform .18s ease,background .25s,color .25s}
 h1,h2,.sec,.offer b{letter-spacing:-.03em}
@@ -826,10 +826,6 @@ function count(el){var t=el.firstChild;if(!t||t.nodeType!==3)return;var n=parseI
 function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d),e=1-Math.pow(1-k,3);t.nodeValue=String(Math.round(from+(n-from)*e));if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
 if(!red&&'IntersectionObserver' in window){var co=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){co.unobserve(e.target);count(e.target)}})},{threshold:.5});
 document.querySelectorAll('.offer b,.seal b').forEach(function(b){co.observe(b)})}
-// magnetic buttons (mouse only)
-if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!red)document.querySelectorAll('a.btn').forEach(function(b){
-b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22)+'px,'+((e.clientY-r.top-r.height/2)*.32)+'px)'});
-b.addEventListener('mouseleave',function(){b.style.transform=''})});
 })();
 </script>
 <script>
